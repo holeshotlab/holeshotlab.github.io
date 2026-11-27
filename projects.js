@@ -107,9 +107,10 @@ const PROJECTS = [
 /* Ordem dos grupos no índice. Categoria nova? Acrescente aqui. */
 const CATEGORIES = ["Apps", "Conteúdo", "Marcas e produtos", "Ferramentas"];
 
+/* As etapas de um projeto, na ordem em que acontecem. Aparecem na seção Sobre. */
 const CAPABILITIES = [
-  { title: "Produto", items: ["Ideia e validação", "Oferta e preço", "Lançamento"] },
+  { title: "Ideia", items: ["Pesquisa e validação", "Oferta e preço", "Plano de lançamento"] },
   { title: "Marca", items: ["Nome e identidade", "Tom de voz", "Criativos"] },
-  { title: "Código", items: ["Sites e páginas de venda", "Ferramentas locais", "Automações"] },
-  { title: "Conteúdo", items: ["Vídeo com IA", "E-mails", "Redes sociais"] },
+  { title: "Produto", items: ["Site e página de vendas", "App ou ferramenta", "Conteúdo e vídeo"] },
+  { title: "Lançamento", items: ["Funil e e-mails", "Anúncios", "Ajustes com dados"] },
 ];

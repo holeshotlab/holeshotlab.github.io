@@ -180,8 +180,10 @@
   });
 
   /* ---------- Capacidades ---------- */
+  // etapas em sequência: o número mostra a ordem do processo
   $("[data-caps]").innerHTML = CAPABILITIES.map(
-    (c) => `<div><h3>${c.title}</h3><ul>${c.items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`
+    (c, i) =>
+      `<li><span class="caps__step">${pad(i + 1)}</span><h4>${c.title}</h4><ul>${c.items.map((x) => `<li>${x}</li>`).join("")}</ul></li>`
   ).join("");
 
   /* ---------- Relógio ---------- */
