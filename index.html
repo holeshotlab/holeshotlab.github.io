@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio</title>
+  <meta name="description" content="Portfólio de produtos digitais, ferramentas e marcas." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#projetos">Pular para os projetos</a>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="preview" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__name" href="#topo" data-name></a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <p class="nav__clock"><span data-location></span> <time data-clock>--:--</time></p>
+  </header>
+
+  <main id="topo">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__art" aria-hidden="true"><canvas></canvas></div>
+      <div class="hero__meta">
+        <p data-role></p>
+        <p class="hero__live"><span class="dot dot--live" aria-hidden="true"></span><span data-live-count></span></p>
+      </div>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="fit" data-first></span>
+        <span class="fit" data-last></span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__intro" data-intro></p>
+        <a class="hero__down" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="work" id="projetos" aria-labelledby="work-title">
+      <div class="work__head">
+        <h2 class="section-title" id="work-title">Projetos <sup data-total></sup></h2>
+        <div class="filters" role="group" aria-label="Filtrar projetos">
+          <button class="filter is-active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="filter" data-filter="prontos" aria-pressed="false">Prontos</button>
+          <button class="filter" data-filter="construcao" aria-pressed="false">Em construção</button>
+        </div>
+      </div>
+
+      <div class="work__cols" aria-hidden="true">
+        <span>Projeto</span><span>Tipo</span><span>Ano</span><span>Status</span>
+      </div>
+      <ul class="work__list" data-projects></ul>
+    </section>
+
+    <section class="about" id="sobre" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">Sobre</h2>
+      <p class="about__lead">
+        Gosto de transformar uma ideia em algo que alguém usa de verdade. Cuido de todas as partes:
+        a estratégia, a marca, o texto, o código e o lançamento.
+      </p>
+      <div class="caps" data-caps></div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <p class="contact__kicker">Tem um projeto em mente?</p>
+      <h2 class="contact__title" id="contact-title"><span class="fit">Vamos conversar</span></h2>
+      <div class="contact__foot">
+        <a class="contact__mail" data-email></a>
+        <ul class="contact__links" data-links></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year></span> <span data-name></span></p>
+    <a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

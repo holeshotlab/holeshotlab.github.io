@@ -1,0 +1,106 @@
+/* ==========================================================================
+   SEUS DADOS
+   Edite aqui. Para adicionar um projeto novo, copie um bloco { ... } da
+   lista PROJECTS e cole no topo. O site se monta sozinho.
+   status: "no-ar" (público) | "pronto" (finalizado, uso próprio) | "construcao"
+   media (opcional): imagem em assets/, shape "portrait" (print de celular) ou "landscape"
+   ========================================================================== */
+
+const PROFILE = {
+  brand: "Holeshot",
+  // como o nome se divide nas linhas gigantes do topo
+  brandLines: ["Hole", "shot"],
+  role: "Portfólio de projetos",
+  intro:
+    "Construo produtos digitais, ferramentas e marcas, do zero até estar no ar. Este é o registro de tudo que já saiu do papel e do que está saindo agora.",
+  email: "holeshot.lab@proton.me",
+  location: "Brasil",
+  timezone: "America/Sao_Paulo",
+  links: [
+    { label: "Instagram", url: "#" },
+    { label: "GitHub", url: "https://github.com/holeshotlab" },
+    { label: "LinkedIn", url: "#" },
+  ],
+};
+
+const PROJECTS = [
+  {
+    title: "Contado",
+    kind: "App de finanças para celular",
+    year: 2026,
+    status: "no-ar",
+    summary:
+      "App para quem quer sair do liso, um real de cada vez. Anota um gasto em dois toques, conta os dias seguidos de hábito e acompanha metas como a reserva de emergência. Os valores ficam só no celular: sem conta e sem assinatura.",
+    stack: ["Web app para celular", "Hábitos e metas", "Dados só no aparelho"],
+    url: "https://contadoapp.netlify.app/",
+    urlLabel: "Abrir o app",
+    media: {
+      src: "assets/contado.webp",
+      alt: "Tela inicial do Contado: quanto está livre pra gastar no mês, dias seguidos anotando, reserva de emergência e próxima missão.",
+      shape: "portrait",
+    },
+  },
+  {
+    title: "Bit Perdido",
+    kind: "Canal no YouTube",
+    year: 2026,
+    status: "no-ar",
+    summary:
+      "Canal sobre as histórias que a tecnologia esqueceu de contar: games, hardware e IA, com vídeo novo toda semana. Identidade própria, do logo às thumbnails.",
+    stack: ["YouTube", "Roteiro", "Vídeo", "Identidade visual"],
+    url: "https://www.youtube.com/@bitperdidotv",
+    urlLabel: "Ver o canal",
+    media: {
+      src: "assets/bit-perdido.webp",
+      alt: "Página do canal Bit Perdido no YouTube, com o banner da marca e as thumbnails dos vídeos sobre Sega, GTA e o jogo enterrado em 1983.",
+      shape: "landscape",
+    },
+  },
+  {
+    title: "Recorte",
+    kind: "Marca e produto digital",
+    year: 2026,
+    status: "no-ar",
+    summary:
+      "Kit de estudos de 324 páginas para a prova de Policial Penal de Pernambuco. Criei a marca, a frase “Só o que cai.”, a página de vendas, uma página gratuita de entrada, a sequência de e-mails e os criativos de anúncio.",
+    stack: ["Branding", "Copy", "Funil de vendas", "E-mail marketing", "Cloudflare Pages"],
+    url: "https://recorteconcursos.pages.dev",
+    urlLabel: "Visitar o site",
+  },
+  {
+    title: "Caixa Preta",
+    kind: "Aplicativo de finanças pessoais",
+    year: 2026,
+    status: "pronto",
+    summary:
+      "Organizador financeiro que roda inteiro no computador: sem internet, sem conta, sem mensalidade. Responde todo mês para onde foi o dinheiro, quanto ele rende, quanto falta para quitar as dívidas e quanto de imposto vem pela frente.",
+    stack: ["Python", "SQLite", "Interface web local"],
+    url: "",
+  },
+  {
+    title: "Otimizar PC",
+    kind: "Ferramenta para Windows",
+    year: 2026,
+    status: "pronto",
+    summary:
+      "Script que deixa um Windows novo pronto para trabalhar em minutos: limpa, otimiza, configura o terminal e guarda um backup de tudo que mudou.",
+    stack: ["PowerShell", "Windows Terminal"],
+    url: "",
+  },
+  {
+    title: "Canal IA",
+    kind: "Canal de conteúdo",
+    year: 2026,
+    status: "construcao",
+    summary: "Canal de vídeos produzido com inteligência artificial, do roteiro à edição.",
+    stack: ["IA generativa", "Vídeo"],
+    url: "",
+  },
+];
+
+const CAPABILITIES = [
+  { title: "Produto", items: ["Ideia e validação", "Oferta e preço", "Lançamento"] },
+  { title: "Marca", items: ["Nome e identidade", "Tom de voz", "Criativos"] },
+  { title: "Código", items: ["Sites e páginas de venda", "Ferramentas locais", "Automações"] },
+  { title: "Conteúdo", items: ["Vídeo com IA", "E-mails", "Redes sociais"] },
+];
