@@ -22,7 +22,7 @@ const PROFILE = {
   links: [
     { label: "Instagram", url: "#" },
     { label: "GitHub", url: "https://github.com/holeshotlab" },
-    { label: "LinkedIn", url: "#" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/joao-lucas-mello/" },
   ],
 };
 
