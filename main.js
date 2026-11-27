@@ -4,7 +4,7 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* Um só vocabulário de status, usado nas linhas, nos filtros e no topo. */
+  /* Um só vocabulário de status, usado nos projetos e no topo. */
   const STATUS = {
     "no-ar": { label: "No ar", dot: "dot--live", ready: true },
     pronto: { label: "Pronto", dot: "", ready: true },
@@ -53,94 +53,131 @@
   splitChars($("[data-first]"), line1);
   splitChars($("[data-last]"), line2);
 
-  /* ---------- Projetos ---------- */
-  const list = $("[data-projects]");
-  list.innerHTML = PROJECTS.map((p, i) => {
+  /* ---------- Projetos ----------
+     1. Vitrine: projetos com featured:true, um por tela, andando para o lado com a rolagem.
+     2. Índice: todos os projetos, agrupados por categoria. Passou de 8, ganha filtros. */
+  const status = (p) => {
     const s = statusOf(p);
-    const tags = p.stack.length
-      ? `<ul class="tags" aria-label="Ferramentas">${p.stack.map((t) => `<li>${t}</li>`).join("")}</ul>`
-      : "";
-    const link = p.url
-      ? `<a class="project__link" href="${p.url}" target="_blank" rel="noopener">${p.urlLabel || "Abrir projeto"}<span class="sr-only"> (abre em nova aba)</span></a>`
-      : "";
-    const m = p.media;
-    const media = m
-      ? `<figure class="project__media project__media--${m.shape || "landscape"}">
-           <img src="${m.src}" alt="${m.alt || ""}" loading="lazy" decoding="async" />
-         </figure>`
-      : "";
-    return `
-      <li class="project${m ? " has-media" : ""}" data-status="${p.status}">
-        <button class="project__row" aria-expanded="false" aria-controls="p-${i}" data-cursor="Abrir"${m ? ` data-preview="${m.src}" data-shape="${m.shape || "landscape"}"` : ""}>
-          <span class="project__title">${p.title}</span>
-          <span class="project__kind">${p.kind}</span>
-          <span class="project__year">${p.year}</span>
-          <span class="project__status"><span class="dot ${s.dot}" aria-hidden="true"></span>${s.label}</span>
-          <span class="project__toggle" aria-hidden="true"></span>
-        </button>
-        <div class="project__panel" id="p-${i}">
-          <div class="project__panel-inner">
-            <div class="project__detail">
-              ${media}
-              <div class="project__text">
-                <p class="project__summary">${p.summary}</p>
-                <div class="project__side">${tags}${link}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </li>`;
-  }).join("");
-
-  const cursor = $(".cursor");
-  const cursorLabel = $(".cursor__label");
-
-  const setOpen = (item, open) => {
-    item.classList.toggle("is-open", open);
-    const btn = $(".project__row", item);
-    btn.setAttribute("aria-expanded", String(open));
-    btn.dataset.cursor = open ? "Fechar" : "Abrir";
-    $(".project__panel-inner", item).inert = !open;
+    return `<span class="dot ${s.dot}" aria-hidden="true"></span>${s.label}`;
   };
-  $$(".project").forEach((item) => {
-    setOpen(item, false);
-    $(".project__row", item).addEventListener("click", () => {
-      const willOpen = !item.classList.contains("is-open");
-      $$(".project.is-open").forEach((o) => o !== item && setOpen(o, false));
-      setOpen(item, willOpen);
-      cursorLabel.textContent = $(".project__row", item).dataset.cursor;
-    });
-  });
+  const ARROW = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  const ext = (p, cls, text) =>
+    `<a class="${cls}" href="${p.url}" target="_blank" rel="noopener">${text}<span class="sr-only"> (abre em nova aba)</span></a>`;
 
-  /* ---------- Filtros ---------- */
-  const empty = document.createElement("p");
-  empty.className = "work__empty";
-  empty.hidden = true;
-  list.after(empty);
-
-  $$(".filter").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      $$(".filter").forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
-      let shown = 0;
-      $$(".project").forEach((item, i) => {
-        const isReady = statusOf(PROJECTS[i]).ready;
-        const show = f === "todos" || (f === "prontos" ? isReady : !isReady);
-        item.hidden = !show;
-        if (show) shown++;
-        else setOpen(item, false);
-      });
-      total.textContent = pad(shown);
-      empty.hidden = shown > 0;
-      empty.textContent =
-        f === "prontos"
-          ? "Nenhum projeto pronto ainda. Veja os que estão em construção."
-          : "Nada em construção agora. Todos os projetos estão prontos.";
+  const featured = PROJECTS.filter((p) => p.featured && p.media);
+  $("[data-track]").innerHTML = featured
+    .map((p, i) => {
+      const m = p.media;
+      const img = `<img src="${m.src}" alt="${m.alt || ""}" />`;
+      const tags = p.stack.length
+        ? `<ul class="tags" aria-label="Ferramentas">${p.stack.map((t) => `<li>${t}</li>`).join("")}</ul>`
+        : "";
+      return `
+        <article class="slide">
+          <div class="slide__media slide__media--${m.shape || "landscape"}">${img}</div>
+          <div class="slide__text">
+            <h3 class="slide__title">${p.title}</h3>
+            <p class="slide__meta"><span>${p.kind}</span><span class="slide__status">${status(p)}</span></p>
+            <p class="slide__summary">${p.summary}</p>
+            ${tags}
+            ${p.url ? ext(p, "project__link", p.urlLabel || "Abrir projeto") : ""}
+          </div>
+        </article>`;
     })
-  );
+    .join("");
+
+  /* Índice agrupado */
+  const firstSentence = (t) => (t.match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
+  const extraCats = [...new Set(PROJECTS.map((p) => p.category || "Outros"))].filter((c) => !CATEGORIES.includes(c));
+  const groups = [...CATEGORIES, ...extraCats]
+    .map((c) => ({ name: c, items: PROJECTS.filter((p) => (p.category || "Outros") === c) }))
+    .filter((g) => g.items.length);
+  const row = (p) => {
+    const inner = `
+      <span class="row__name">${p.title}</span>
+      <span class="row__line">${firstSentence(p.summary)}</span>
+      <span class="row__status">${status(p)}</span>
+      <span class="row__go">${p.url ? ARROW : ""}</span>`;
+    return p.url
+      ? `<li><a class="row" href="${p.url}" target="_blank" rel="noopener">${inner}<span class="sr-only"> (abre em nova aba)</span></a></li>`
+      : `<li><div class="row row--static">${inner}</div></li>`;
+  };
+  const index = $("[data-index]");
+  index.innerHTML = groups
+    .map(
+      (g) => `
+      <section class="group" data-group="${g.name}">
+        <h4 class="group__title">${g.name} <span class="group__count">${pad(g.items.length)}</span></h4>
+        <ul class="group__list">${g.items.map(row).join("")}</ul>
+      </section>`
+    )
+    .join("");
+
+  if (PROJECTS.length > 8) {
+    const filters = $("[data-filters]");
+    filters.hidden = false;
+    filters.innerHTML = ["Todos", ...groups.map((g) => g.name)]
+      .map((n, i) => `<button class="filter${i ? "" : " is-active"}" aria-pressed="${!i}" data-f="${n}">${n}</button>`)
+      .join("");
+    filters.addEventListener("click", (e) => {
+      const b = e.target.closest(".filter");
+      if (!b) return;
+      $$(".filter", filters).forEach((x) => {
+        x.classList.toggle("is-active", x === b);
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      $$(".group", index).forEach((g) => (g.hidden = b.dataset.f !== "Todos" && g.dataset.group !== b.dataset.f));
+    });
+  }
+
+  /* Vitrine presa na tela (só em telas largas e sem "reduzir movimento") */
+  const showcase = $("[data-showcase]");
+  const track = $("[data-track]");
+  const slides = $$(".slide", track);
+  const progress = $("[data-progress]");
+  const count = $("[data-count]");
+  const pinQuery = matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let pinned = false, dist = 0, scRaf = 0;
+
+  const updateShowcase = () => {
+    scRaf = 0;
+    const n = slides.length;
+    let p = 0;
+    if (pinned) {
+      const r = showcase.getBoundingClientRect();
+      p = clamp(-r.top / (showcase.offsetHeight - innerHeight), 0, 1);
+      track.style.transform = `translate3d(${-p * dist}px, 0, 0)`;
+      slides.forEach((s, i) => s.style.setProperty("--d", clamp(p * (n - 1) - i, -1, 1).toFixed(3)));
+    }
+    progress.style.transform = `scaleX(${n > 1 ? p : 1})`;
+    count.textContent = `${pad(Math.round(p * (n - 1)) + 1)} / ${pad(n)}`;
+  };
+  const layoutShowcase = () => {
+    pinned = pinQuery.matches && slides.length > 1;
+    showcase.classList.toggle("is-pinned", pinned);
+    if (pinned) {
+      const cw = document.documentElement.clientWidth;
+      document.documentElement.style.setProperty("--cw", `${cw}px`);
+      // distância = (n-1) passos de um slide para o outro
+      dist = (slides[1].offsetLeft - slides[0].offsetLeft) * (slides.length - 1);
+      showcase.style.height = `${dist + innerHeight}px`;
+    } else {
+      showcase.style.height = "";
+      track.style.transform = "";
+      slides.forEach((s) => s.style.setProperty("--d", "0"));
+    }
+    updateShowcase();
+  };
+  addEventListener("scroll", () => { if (!scRaf) scRaf = requestAnimationFrame(updateShowcase); }, { passive: true });
+  pinQuery.addEventListener("change", layoutShowcase);
+  // Tab num link de um slide fora da tela: rola a página até ele
+  track.addEventListener("focusin", (e) => {
+    if (!pinned) return;
+    const i = slides.indexOf(e.target.closest(".slide"));
+    const top = showcase.offsetTop + (i / Math.max(1, slides.length - 1)) * (showcase.offsetHeight - innerHeight);
+    scrollTo({ top, behavior: "instant" });
+  });
 
   /* ---------- Capacidades ---------- */
   $("[data-caps]").innerHTML = CAPABILITIES.map(
@@ -208,63 +245,6 @@
       mx = my = -9999;
       if (!rafHero) rafHero = requestAnimationFrame(paintHero);
     });
-  }
-
-  /* ---------- Cursor ---------- */
-  if (finePointer) {
-    let cx = 0, cy = 0, tx = 0, ty = 0;
-    addEventListener("pointermove", (e) => {
-      tx = e.clientX; ty = e.clientY;
-      cursor.classList.add("is-visible");
-    });
-    document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
-    const loop = () => {
-      const k = reduceMotion ? 1 : 0.35;
-      cx += (tx - cx) * k; cy += (ty - cy) * k;
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-    document.addEventListener("pointerover", (e) => {
-      const t = e.target.closest("[data-cursor]");
-      cursor.classList.toggle("is-big", !!t);
-      if (t) cursorLabel.textContent = t.dataset.cursor;
-    });
-
-    /* Prévia da imagem do projeto seguindo o mouse (só em projetos fechados) */
-    const preview = $(".preview");
-    const previewImg = preview.appendChild(document.createElement("img"));
-    previewImg.alt = "";
-    let px = 0, py = 0, active = null;
-    const showPreview = (row) => {
-      active = row;
-      if (previewImg.getAttribute("src") !== row.dataset.preview) previewImg.src = row.dataset.preview;
-      preview.dataset.shape = row.dataset.shape;
-      preview.classList.add("is-on");
-    };
-    const hidePreview = () => {
-      active = null;
-      preview.classList.remove("is-on");
-    };
-    list.addEventListener("pointerover", (e) => {
-      const row = e.target.closest(".project__row[data-preview]");
-      if (row && !row.closest(".project").classList.contains("is-open")) showPreview(row);
-      else if (!row) hidePreview();
-    });
-    list.addEventListener("pointerleave", hidePreview);
-    list.addEventListener("click", hidePreview);
-    const follow = () => {
-      const k = reduceMotion ? 1 : 0.16;
-      const w = preview.offsetWidth, h = preview.offsetHeight;
-      // fica à direita do cursor; vira para a esquerda perto da borda
-      let x = tx + 56;
-      if (x + w > innerWidth - 16) x = tx - 56 - w;
-      const y = Math.min(Math.max(ty - h / 2, 16), innerHeight - h - 16);
-      px += (x - px) * k; py += (y - py) * k;
-      preview.style.transform = `translate3d(${px}px, ${py}px, 0)`;
-      requestAnimationFrame(follow);
-    };
-    follow();
   }
 
   /* ---------- Menu: some ao descer, volta ao subir; inverte sobre o contato ---------- */
@@ -355,6 +335,7 @@
   /* ---------- Entrada ---------- */
   const start = () => {
     fitAll();
+    layoutShowcase();
     sizeArt();
     drawArt(0);
     requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
@@ -363,6 +344,6 @@
   let rt;
   addEventListener("resize", () => {
     clearTimeout(rt);
-    rt = setTimeout(() => { fitAll(); sizeArt(); drawArt(performance.now()); }, 80);
+    rt = setTimeout(() => { fitAll(); layoutShowcase(); sizeArt(); drawArt(performance.now()); }, 80);
   });
 })();

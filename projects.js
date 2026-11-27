@@ -4,6 +4,9 @@
    lista PROJECTS e cole no topo. O site se monta sozinho.
    status: "no-ar" (público) | "pronto" (finalizado, uso próprio) | "construcao"
    media (opcional): imagem em assets/, shape "portrait" (print de celular) ou "landscape"
+   featured: true  -> entra na vitrine do topo (precisa de media). Ideal: 3 a 5 projetos.
+   category        -> grupo no índice "Todos os projetos" (veja CATEGORIES abaixo).
+   Com mais de 8 projetos, o índice ganha filtros por categoria sozinho.
    ========================================================================== */
 
 const PROFILE = {
@@ -26,11 +29,13 @@ const PROFILE = {
 const PROJECTS = [
   {
     title: "Contado",
+    category: "Apps",
+    featured: true,
     kind: "App de finanças para celular",
     year: 2026,
     status: "no-ar",
     summary:
-      "App para quem quer sair do liso, um real de cada vez. Anota um gasto em dois toques, conta os dias seguidos de hábito e acompanha metas como a reserva de emergência. Os valores ficam só no celular: sem conta e sem assinatura.",
+      "App para quem quer sair do liso, um real de cada vez. Anota um gasto em dois toques, conta os dias seguidos de hábito e acompanha metas como a reserva de emergência. Os valores ficam só no celular: sem conta e sem assinatura. Nasceu do Caixa Preta, um organizador financeiro que eu usava no computador.",
     stack: ["Web app para celular", "Hábitos e metas", "Dados só no aparelho"],
     url: "https://contadoapp.netlify.app/",
     urlLabel: "Abrir o app",
@@ -42,6 +47,8 @@ const PROJECTS = [
   },
   {
     title: "Bit Perdido",
+    category: "Conteúdo",
+    featured: true,
     kind: "Canal no YouTube",
     year: 2026,
     status: "no-ar",
@@ -58,6 +65,8 @@ const PROJECTS = [
   },
   {
     title: "Recorte",
+    category: "Marcas e produtos",
+    featured: true,
     kind: "Marca e produto digital",
     year: 2026,
     status: "no-ar",
@@ -66,19 +75,15 @@ const PROJECTS = [
     stack: ["Branding", "Copy", "Funil de vendas", "E-mail marketing", "Cloudflare Pages"],
     url: "https://recorteconcursos.pages.dev",
     urlLabel: "Visitar o site",
-  },
-  {
-    title: "Caixa Preta",
-    kind: "Aplicativo de finanças pessoais",
-    year: 2026,
-    status: "pronto",
-    summary:
-      "Organizador financeiro que roda inteiro no computador: sem internet, sem conta, sem mensalidade. Responde todo mês para onde foi o dinheiro, quanto ele rende, quanto falta para quitar as dívidas e quanto de imposto vem pela frente.",
-    stack: ["Python", "SQLite", "Interface web local"],
-    url: "",
+    media: {
+      src: "assets/recorte.webp",
+      alt: "Página de vendas do Recorte: título “Só o que cai na prova de Policial Penal de PE”, botão do kit por R$ 27 e a capa do material em PDF.",
+      shape: "landscape",
+    },
   },
   {
     title: "Otimizar PC",
+    category: "Ferramentas",
     kind: "Ferramenta para Windows",
     year: 2026,
     status: "pronto",
@@ -89,6 +94,7 @@ const PROJECTS = [
   },
   {
     title: "Canal IA",
+    category: "Conteúdo",
     kind: "Canal de conteúdo",
     year: 2026,
     status: "construcao",
@@ -97,6 +103,9 @@ const PROJECTS = [
     url: "",
   },
 ];
+
+/* Ordem dos grupos no índice. Categoria nova? Acrescente aqui. */
+const CATEGORIES = ["Apps", "Conteúdo", "Marcas e produtos", "Ferramentas"];
 
 const CAPABILITIES = [
   { title: "Produto", items: ["Ideia e validação", "Oferta e preço", "Lançamento"] },
