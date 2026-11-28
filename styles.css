@@ -463,6 +463,7 @@ a.row:hover .arrow { transform: translate(3px, -3px); }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .nav__links { gap: 14px; }
+  .nav__agency, .nav__long { display: none; } /* no celular: Projetos, Dossiês e Contato; o resto fica no rodapé e na rolagem */
   .hero__meta { flex-direction: column; gap: 8px; }
   .hero__foot { grid-template-columns: 1fr; }
   .hero__down { justify-self: start; }

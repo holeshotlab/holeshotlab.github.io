@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tectoy e o Master System no Brasil: como a Sega venceu a Nintendo | Dossiê Holeshot</title>
+<meta name="description" content="Como uma fabricante brasileira de brinquedos fez a Sega vencer a Nintendo no Brasil e manteve o Master System nas lojas por mais de 25 anos. Dossiê da Holeshot com o vídeo do Bit Perdido." />
+<link rel="canonical" href="https://holeshotlab.github.io/dossies/tectoy/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://holeshotlab.github.io/dossies/tectoy/" />
+<meta property="og:title" content="No Brasil, a Sega venceu a Nintendo" />
+<meta property="og:description" content="A Tectoy, a Mônica sem espada e o Master System que ficou mais de 25 anos nas lojas. Dossiê da Holeshot." />
+<meta property="og:image" content="https://holeshotlab.github.io/dossies/tectoy/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#000000" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"No Brasil, a Sega venceu a Nintendo: a Tectoy e o Master System","description":"Como uma fabricante brasileira de brinquedos fez a Sega vencer a Nintendo no Brasil e manteve o Master System nas lojas por mais de 25 anos.","inLanguage":"pt-BR","image":"https://holeshotlab.github.io/dossies/tectoy/og.jpg","author":{"@type":"Organization","name":"Holeshot","url":"https://holeshotlab.github.io/"},"publisher":{"@type":"Organization","name":"Holeshot","url":"https://holeshotlab.github.io/"},"mainEntityOfPage":"https://holeshotlab.github.io/dossies/tectoy/","about":["Tectoy","Master System","Sega","Mega Drive"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+<style>
+  /* Dossiê Tectoy. A página enxerga como uma TV de tubo ligada num Master System:
+     tela de 256 × 192, linhas horizontais e o preto com vermelho do console. */
+  :root {
+    --bg: #000;
+    --text: #fff;
+    --grey: #a3a3a3;       /* 8:1 sobre preto */
+    --red: #ff2d14;        /* texto vermelho: 5,6:1 sobre preto */
+    --red-deep: #e61b00;   /* o vermelho do painel do console, para áreas grandes */
+    --line: #262626;
+    --pad: clamp(20px, 4vw, 56px);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 100;
+    font-size: clamp(17px, 1.15vw, 19px); line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  /* linhas de varredura da TV de tubo: horizontais, ao contrário do Virtual Boy */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(180deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px);
+  }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--red); }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  ::selection { background: var(--red-deep); color: #fff; }
+  img { max-width: 100%; display: block; }
+
+  .display {
+    margin: 0; font-weight: 800; font-variation-settings: "wdth" 62;
+    text-transform: uppercase; line-height: .82; letter-spacing: -.01em;
+  }
+  .fit { display: block; width: max-content; white-space: nowrap; }
+  .red { color: var(--red); }
+
+  /* ---------- barra ---------- */
+  .bar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    display: flex; justify-content: space-between; gap: 16px; padding: 20px var(--pad);
+    font-size: 14px; font-weight: 500; font-variation-settings: "wdth" 118;
+  }
+  .bar a { text-decoration: none; }
+  .bar span { color: var(--grey); }
+
+  /* ---------- capa ---------- */
+  .hero {
+    position: relative; min-height: 100svh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 var(--pad) clamp(24px, 4vw, 48px);
+  }
+  .tv {
+    position: absolute; right: var(--pad); top: 76px;
+    width: min(46vw, 640px); aspect-ratio: 4 / 3;
+    border: 1px solid var(--line); background: #050505;
+    transform-origin: 70% 30%;
+    transform: translateY(calc(var(--hp, 0) * 10%)) scale(calc(1 - var(--hp, 0) * .18));
+    opacity: calc(1 - var(--hp, 0) * .85);
+  }
+  .tv canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .tv__hud {
+    position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 8px; /* em cima da tela: o título passa na frente da parte de baixo */
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-variation-settings: "wdth" 118; color: var(--grey);
+    font-variant-numeric: tabular-nums;
+  }
+  .tv__hud b { color: var(--text); font-weight: 600; }
+  .hero h1 { position: relative; font-size: 30vw; transform: translateY(calc(var(--hp, 0) * -30svh)); }
+  .hero h1, .tv { will-change: transform; }
+  .hero__foot {
+    position: relative; margin-top: clamp(18px, 2.4vw, 32px);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px;
+    border-top: 1px solid var(--line); padding-top: 18px;
+  }
+  .hero__sub {
+    grid-column: 1 / 7; margin: 0; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.3; font-weight: 600;
+  }
+  .hero__lead { grid-column: 8 / -1; margin: 0; max-width: 46ch; color: var(--grey); }
+
+  /* ---------- seções ---------- */
+  .section {
+    padding: clamp(88px, 12vw, 180px) var(--pad) 0;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px;
+  }
+  .label {
+    grid-column: 1 / 4; margin: 0 0 24px; align-self: start;
+    font-size: 14px; font-weight: 600; font-variation-settings: "wdth" 118; color: var(--red);
+    padding-top: 10px; border-top: 1px solid var(--red-deep);
+  }
+  .label small { display: block; color: var(--grey); font-weight: 500; margin-top: 2px; font-size: 14px; }
+  .prose { grid-column: 5 / 12; max-width: 62ch; display: grid; gap: 1em; }
+  .prose p { margin: 0; }
+  .big { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.3; font-weight: 500; }
+  .note { color: var(--grey); font-size: 15px; }
+
+  /* comparação de abertura */
+  .versus { grid-column: 5 / -1; display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line); }
+  .versus div { padding: 20px 24px 0 0; }
+  .versus div + div { border-left: 1px solid var(--line); padding-left: 24px; }
+  .versus time { display: block; color: var(--grey); font-size: 14px; font-variation-settings: "wdth" 118; }
+  .versus b { display: block; margin: 6px 0; font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; font-size: clamp(36px, 4vw, 64px); line-height: .9; }
+  .versus div + div b { color: var(--red); }
+
+  /* vídeo */
+  .video { grid-column: 1 / -1; margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; }
+  .video__player { grid-column: 1 / 9; position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #111; }
+  .video__player button { all: unset; position: absolute; inset: 0; cursor: pointer; }
+  .video__player img { width: 100%; height: 100%; object-fit: cover; }
+  .video__play {
+    position: absolute; left: 20px; bottom: 20px;
+    display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px;
+    background: var(--red-deep); color: #fff; font-weight: 600; font-variation-settings: "wdth" 118;
+    transition: transform 200ms var(--ease-out);
+  }
+  .video__player button:hover .video__play { transform: translateY(-2px); }
+  .video__player button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .video__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video__text { grid-column: 9 / -1; display: grid; gap: 10px; }
+  .video__text p { margin: 0; }
+  .video__text .title { font-size: clamp(22px, 2vw, 30px); line-height: 1.2; font-weight: 600; }
+
+  /* abrasileirar: o nome de fora riscado, o nome daqui no lugar */
+  .swaps { grid-column: 1 / -1; list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .swaps li {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; align-items: baseline;
+    padding: 18px 0; border-top: 1px solid var(--line);
+  }
+  .swaps s { color: var(--grey); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .swaps b {
+    font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase;
+    font-size: clamp(34px, 4.6vw, 76px); line-height: .9;
+  }
+  .sansao { grid-column: 5 / 12; margin-top: clamp(28px, 3vw, 44px); }
+
+  /* ---------- o console que não morreu: linha do tempo presa à rolagem ---------- */
+  .life { position: relative; height: 400svh; margin-top: clamp(88px, 12vw, 180px); }
+  .life__stage {
+    position: sticky; top: 0; height: 100svh; padding: clamp(56px, 7vw, 88px) var(--pad) clamp(28px, 4vw, 48px);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 0 24px;
+  }
+  .life__head { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
+  .life__head h2 { margin: 0; font-size: 14px; font-weight: 600; font-variation-settings: "wdth" 118; color: var(--red); }
+  .life__head p { margin: 0; color: var(--grey); font-size: 14px; font-variation-settings: "wdth" 118; }
+  .life__year {
+    grid-column: 1 / 8; grid-row: 2; align-self: center; margin: 0;
+    font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(120px, 26vw, 440px); line-height: .8;
+    font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+  }
+  .life__event { grid-column: 1 / 8; grid-row: 3; align-self: end; margin: 0; min-height: 3.2em; max-width: 40ch; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.3; }
+  .life__world { grid-column: 9 / -1; grid-row: 2 / 4; align-self: center; }
+  .life__head { grid-row: 1; }
+  .life__world h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; font-variation-settings: "wdth" 118; color: var(--grey); }
+  .life__world ol { list-style: none; margin: 0; padding: 0; }
+  .life__world li {
+    display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--line);
+    opacity: .12; transition: opacity 300ms var(--ease-out);
+  }
+  .life__world li.is-in { opacity: 1; }
+  .life__world li span { color: var(--grey); font-variant-numeric: tabular-nums; }
+  .life__bar { grid-column: 1 / -1; grid-row: 4; margin-top: 24px; }
+  .life__bar p { margin: 0 0 8px; display: flex; justify-content: space-between; font-size: 14px; font-variation-settings: "wdth" 118; }
+  .life__bar p span { color: var(--grey); }
+  .life__track { height: 14px; background: #141414; }
+  .life__fill { height: 100%; background: var(--red-deep); transform-origin: left; transform: scaleX(var(--lp, 0)); }
+
+  /* placar */
+  .score { grid-column: 1 / -1; }
+  .score .display { font-size: clamp(64px, 14vw, 260px); }
+  .score .prose { margin: clamp(28px, 4vw, 56px) 0 0 auto; }
+
+  /* mito e conta certa */
+  .myth { grid-column: 5 / -1; list-style: none; margin: 0; padding: 0; }
+  .myth li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .myth li:last-child { border-bottom: 1px solid var(--line); }
+  .myth .tag { font-size: 14px; font-weight: 600; font-variation-settings: "wdth" 118; padding-top: 6px; }
+  .myth .is-no .tag { color: var(--grey); }
+  .myth .is-yes .tag { color: var(--red); }
+  .myth b { display: block; font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 54px); line-height: 1.05; }
+  .myth .is-no b { color: var(--grey); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+  .myth p { margin: 8px 0 0; color: var(--grey); max-width: 52ch; }
+
+  /* ficha */
+  .spec { grid-column: 5 / -1; margin: 0; }
+  .spec div { display: grid; grid-template-columns: minmax(120px, 1fr) 3fr; gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .spec div:last-child { border-bottom: 1px solid var(--line); }
+  .spec dt { font-size: 15px; font-weight: 600; font-variation-settings: "wdth" 118; color: var(--red); }
+  .spec dd { margin: 0; }
+
+  /* veredito */
+  .verdict { grid-column: 1 / -1; }
+  .verdict .display { font-size: clamp(48px, 8.6vw, 160px); }
+  .verdict .display span { display: block; }
+  .verdict .prose { margin: clamp(28px, 4vw, 56px) 0 0 auto; }
+
+  .sources { grid-column: 5 / -1; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .sources li { padding: 8px 0; border-top: 1px solid var(--line); color: var(--grey); }
+  .sources li a { color: var(--text); }
+  .foot {
+    margin-top: clamp(88px, 12vw, 180px); padding: 28px var(--pad) 36px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 15px;
+  }
+  .foot p { margin: 0; max-width: 52ch; color: var(--grey); }
+  .foot strong { color: var(--text); }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+
+  @media (max-width: 900px) {
+    .tv { position: relative; right: auto; top: auto; width: 100%; margin-top: 72px; }
+    .hero { justify-content: flex-start; }
+    .hero h1 { margin-top: auto; padding-top: 40px; }
+    .hero__sub, .hero__lead, .label, .prose, .versus, .myth, .spec, .sources, .sansao { grid-column: 1 / -1; }
+    .hero__lead { margin-top: 14px; }
+    .video__player, .video__text { grid-column: 1 / -1; }
+    .life { height: 360svh; }
+    .life__year { grid-column: 1 / -1; font-size: 34vw; }
+    .life__event { grid-column: 1 / -1; min-height: 4.2em; }
+    .life__world { grid-column: 1 / -1; grid-row: auto; align-self: start; }
+    .life__world ol { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    .life__world li { border: 0; padding: 0; display: none; }
+    .life__world li.is-in { display: flex; }
+    .life__world li span { display: none; }
+    .life__stage { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+    .life__world { grid-row: 4; margin-top: 20px; }
+    .life__bar { grid-row: 5; }
+  }
+  @media (max-width: 560px) {
+    .versus { grid-template-columns: 1fr; }
+    .versus div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
+    .swaps li { grid-template-columns: 1fr; gap: 4px; }
+    .myth li, .spec div { grid-template-columns: 1fr; gap: 4px; }
+    .bar .bar__mid { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .life { height: auto; }
+    .life__stage { position: relative; height: auto; }
+    .life__world li { opacity: 1; transition: none; }
+    .life__world li.is-in, .life__world li { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a href="../../">Holeshot</a>
+  <a class="bar__mid" href="../">Dossiês</a>
+  <span>Brasil, 1987 a 2015</span>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="tv" aria-hidden="true">
+      <canvas width="256" height="192" data-tv></canvas>
+      <div class="tv__hud"><span>Jogos na memória</span><b data-count>000</b></div>
+    </div>
+    <h1 class="display fit" id="titulo" data-fit>Tectoy</h1>
+    <div class="hero__foot">
+      <p class="hero__sub">No Brasil, a Sega venceu a Nintendo. E o Master System nunca saiu das lojas.</p>
+      <p class="hero__lead">
+        Em 2015 ainda dava para comprar um Master System novo, na caixa, com 132 jogos na memória.
+        Um videogame lançado lá fora em 1986. Esta é a história da empresa brasileira de brinquedos que fez isso acontecer.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="abertura">
+    <h2 class="label" id="abertura">Enquanto isso, na prateleira</h2>
+    <div class="prose">
+      <p class="big">No mundo inteiro, a Nintendo atropelou a Sega na era dos 8 bits. No Brasil, foi o contrário.</p>
+      <p>
+        Enquanto o resto do mundo já tinha esquecido a Sega dos anos 80, aqui ela continuava na prateleira,
+        ao lado dos consoles novos. Como uma fabricante brasileira de brinquedos conseguiu isso?
+        E por que esse console simplesmente não morreu?
+      </p>
+    </div>
+    <div class="versus">
+      <div><time datetime="2013">2013</time><b>PlayStation 4</b><span class="note">chega ao Brasil por R$ 3.999</span></div>
+      <div><time datetime="2015">2015</time><b>Master System</b><span class="note">novo, com 132 jogos na memória</span></div>
+    </div>
+
+    <div class="video">
+      <div class="video__player" data-video="nqdFijIpx98">
+        <button type="button" aria-label="Assistir ao vídeo: No Brasil, a Sega venceu a Nintendo. Eis como">
+          <img src="video.webp" alt="" width="1280" height="720" loading="lazy" />
+          <span class="video__play"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>Assistir, 7:53</span>
+        </button>
+      </div>
+      <div class="video__text">
+        <p class="note">Em vídeo, no Bit Perdido</p>
+        <p class="title">No Brasil, a Sega venceu a Nintendo. Eis como</p>
+        <p class="note">Este dossiê é a versão para ler com calma, com as datas, os números e as fontes.</p>
+        <p><a href="https://www.youtube.com/watch?v=nqdFijIpx98" target="_blank" rel="noopener">Abrir no YouTube<span class="visually-hidden"> (abre em nova aba)</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cap1">
+    <h2 class="label" id="cap1">Capítulo 01<small>O país fechado</small></h2>
+    <div class="prose">
+      <p class="big">Em 1984, importar videogame ficou praticamente proibido no Brasil.</p>
+      <p>
+        Uma lei daquele ano, a 7.232, criou a reserva de mercado da informática. A ideia era proteger a indústria nacional.
+        Na prática, as lojas se encheram de clones: aparelhos que imitavam o Atari e o Nintendinho, feitos aqui mesmo,
+        às vezes por empresas grandes, como a Gradiente e a Dynacom. Videogame original, de marca, quase ninguém tinha.
+      </p>
+      <p>
+        É nesse cenário que entra Daniel Dazcal, engenheiro argentino que tinha vindo ao Brasil trabalhar na Sharp.
+        Em 18 de setembro de 1987, ele abriu a própria empresa, uma fabricante de brinquedos eletrônicos: a Tec Toy.
+        O mercado de brinquedos tinha dono, a Estrela, com mais da metade das vendas. A Tec Toy precisava de um produto que ninguém tivesse.
+      </p>
+      <p>
+        O primeiro foi a pistola de laser do Zillion, um desenho japonês que passava na Globo. A arma era da Sega e,
+        segundo a própria Tec Toy, vendeu mais aqui do que no Japão.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cap2">
+    <h2 class="label" id="cap2">Capítulo 02<small>A aposta da Sega</small></h2>
+    <div class="prose">
+      <p class="big">A Sega tinha um trauma com fabricantes de brinquedos.</p>
+      <p>
+        Nos Estados Unidos, ela tinha entregado o Master System para a Tonka e apanhou feio da Nintendo.
+        Segundo Stefano Arnhold, um dos primeiros funcionários da Tec Toy, a conta lá foi de 33 milhões de lares com o Nintendinho
+        contra 1,8 milhão com o Master System.
+      </p>
+      <p>
+        E tinha concorrência: a Gradiente, muito maior, também queria a Sega. Arnhold conta que quem virou o jogo foi a fábrica.
+        Os executivos japoneses visitaram Manaus, onde o Zillion era montado, e saíram convencidos.
+      </p>
+      <p>
+        Em 4 de setembro de 1989, o Master System chegou oficialmente ao Brasil, fabricado em Manaus e com o nome da Tec Toy na caixa.
+        Não era barato, mas era original e tinha um truque que clone nenhum tinha: óculos 3D. A Tec Toy gastou pesado em TV,
+        criou um disque-dicas, um programa diário de dicas na TV aberta e um clube de fãs que, segundo a empresa, chegou a um milhão de sócios.
+      </p>
+      <p>No fim de 1990, já eram uns 280 mil Master System nas casas brasileiras. Em dezembro daquele ano chegou o Mega Drive.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cap3">
+    <h2 class="label" id="cap3">Capítulo 03<small>Abrasileirar</small></h2>
+    <div class="prose">
+      <p class="big">O golpe de mestre: pegar jogos japoneses e trocar os heróis por gente que o brasileiro conhecia.</p>
+      <p>Foram pelo menos uma dúzia de adaptações. Para a criança dos anos 90, a Sega não era japonesa. Era daqui.</p>
+    </div>
+    <ul class="swaps">
+      <li><s>Wonder Boy in Monster Land</s><b>Mônica no Castelo do Dragão</b></li>
+      <li><s>Ghost House</s><b>Chapolim x Drácula</b></li>
+      <li><s>Kung Fu Kid</s><b>Sapo Xulé</b></li>
+      <li><s>Teddy Boy</s><b>Geraldinho</b></li>
+      <li><s>Phantasy Star em inglês</s><b>Phantasy Star em português</b></li>
+    </ul>
+    <p class="sansao note">
+      No jogo original, o herói luta de espada. Segundo Arnhold, o Mauricio de Sousa não deixou a Mônica usar espada.
+      A solução: ela bate nos monstros com o Sansão.
+    </p>
+  </section>
+
+  <section class="life" aria-labelledby="vida" data-life>
+    <div class="life__stage">
+      <div class="life__head">
+        <h2 id="vida">O console que não morreu</h2>
+        <p aria-hidden="true">Role para avançar os anos</p>
+      </div>
+      <p class="life__year" aria-hidden="true" data-year>1989</p>
+      <p class="life__event" data-event aria-live="off">O Master System chega oficialmente ao Brasil, feito em Manaus.</p>
+      <div class="life__world">
+        <h3>Enquanto isso, lá fora</h3>
+        <ol data-world>
+          <li data-y="1990">Super Nintendo <span>1990</span></li>
+          <li data-y="1994">PlayStation <span>1994</span></li>
+          <li data-y="1996">Nintendo 64 <span>1996</span></li>
+          <li data-y="1998">Dreamcast <span>1998</span></li>
+          <li data-y="2000">PlayStation 2 <span>2000</span></li>
+          <li data-y="2001">Xbox <span>2001</span></li>
+          <li data-y="2005">Xbox 360 <span>2005</span></li>
+          <li data-y="2006">PlayStation 3 <span>2006</span></li>
+          <li data-y="2006">Wii <span>2006</span></li>
+          <li data-y="2013">PlayStation 4 <span>2013</span></li>
+        </ol>
+      </div>
+      <div class="life__bar">
+        <p><b>Master System à venda no Brasil</b><span data-span>0 anos</span></p>
+        <div class="life__track"><div class="life__fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="placar">
+    <div class="score">
+      <h2 class="display" id="placar">Aqui, a Sega<br />venceu</h2>
+      <div class="prose">
+        <p class="big">Quando a Nintendo chegou oficialmente, em 1993, já era tarde.</p>
+        <p>
+          Ela veio pelas mãos da Playtronic, uma parceria da Gradiente com a Estrela. Segundo a própria Tec Toy,
+          a empresa chegou a ter perto de 80% do mercado brasileiro de videogames. No resto do mundo, a Nintendo ganhou. Aqui, não.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cap4">
+    <h2 class="label" id="cap4">Capítulo 04<small>A queda</small></h2>
+    <div class="prose">
+      <p class="big">Em 26 de maio de 1994, no auge da empresa, Daniel Dazcal morreu. Tinha 42 anos.</p>
+      <p>
+        Stefano Arnhold assumiu, e a Tec Toy continuou ousada. Em 1997 ela fez, por conta própria, uma versão de Street Fighter II
+        para o Master System. Arnhold conta que, para a Capcom aprovar, esconderam o console e deram um controle de Mega Drive
+        na mão do executivo. Ele aprovou.
+      </p>
+      <p>
+        Só que 1997 também foi o ano da crise asiática. Os juros chegaram a 43%, e grandes lojas que vendiam os produtos,
+        como Mappin e Mesbla, deixaram de pagar. Em 9 de dezembro, a Tec Toy pediu concordata. Nos anos seguintes,
+        de mil funcionários, sobraram 110. Em 2001 veio o golpe final: a própria Sega anunciou que ia parar de fabricar consoles.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cap5">
+    <h2 class="label" id="cap5">Capítulo 05<small>Por que ele durou</small></h2>
+    <div class="prose">
+      <p class="big">Um aparelho continuou vendendo: o velho Master System.</p>
+      <p>
+        Feito em Manaus, ele escapava do imposto de importação que deixava PlayStation e Xbox caríssimos.
+        Ganhou versões novas, com dezenas de jogos na memória, e virou o primeiro videogame de muita criança brasileira.
+        Em 2012, mais de vinte anos depois do lançamento, Master System e Mega Drive ainda vendiam juntos cerca de
+        150 mil unidades por ano. Naquele ano, o presidente da empresa resumiu: o Master System serve como primeiro videogame para as crianças.
+      </p>
+      <p>
+        A Tec Toy até tentou um console novo. Em 2009 lançou o Zeebo, com a Qualcomm, sem cartucho e com jogos baixados pela rede de celular,
+        justamente para fugir da pirataria. Esperavam centenas de milhares de vendas e venderam algumas dezenas de milhares.
+        Em 2011, a rede foi desligada.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="conta">
+    <h2 class="label" id="conta">Quanto vendeu</h2>
+    <ul class="myth">
+      <li class="is-no">
+        <span class="tag">Mito</span>
+        <div><b>8 milhões de Master System</b><p>O número que circula por aí, inclusive em enciclopédias.</p></div>
+      </li>
+      <li class="is-yes">
+        <span class="tag">A conta</span>
+        <div><b>5 milhões de Master System e 3 milhões de Mega Drive</b><p>Segundo Stefano Arnhold, em 2015. Os 8 milhões parecem ser a soma dos dois. Ainda assim, um fenômeno.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="ficha">
+    <h2 class="label" id="ficha">Ficha</h2>
+    <dl class="spec">
+      <div><dt>Empresa</dt><dd>Tec Toy, hoje Tectoy, fundada em 18 de setembro de 1987</dd></div>
+      <div><dt>Fundador</dt><dd>Daniel Dazcal (morreu em 1994, aos 42 anos)</dd></div>
+      <div><dt>Master System</dt><dd>No Brasil desde 4 de setembro de 1989, fabricado em Manaus</dd></div>
+      <div><dt>Mega Drive</dt><dd>No Brasil desde dezembro de 1990</dd></div>
+      <div><dt>Mercado</dt><dd>Perto de 80% nos anos 90, segundo a Tec Toy</dd></div>
+      <div><dt>Vendas</dt><dd>Mais de 5 milhões de Master System e 3 milhões de Mega Drive, segundo Arnhold (2015)</dd></div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="veredito">
+    <div class="verdict">
+      <h2 class="display" id="veredito"><span>Coadjuvante lá fora.</span><span class="red">Protagonista aqui.</span></h2>
+      <div class="prose">
+        <p class="big">Não por ser o melhor console.</p>
+        <p>Mas porque uma empresa pequena fez um videogame japonês parecer brasileiro, e o manteve nas lojas por mais de 25 anos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fontes">
+    <h2 class="label" id="fontes">Fontes<small>O que só a Tec Toy afirma está marcado no texto</small></h2>
+    <ul class="sources">
+      <li>Sega-16, "Interview: Stefano Arnhold (Tec Toy)", 16 nov 2015</li>
+      <li>Tedium, "Big in Brazil: Sega's Unexpected Second Life", 16 jul 2015</li>
+      <li>IstoÉ Dinheiro, "Insisto, logo existo", 19 dez 2012</li>
+      <li>UOL Jogos, "Vinte anos depois, Master System e Mega Drive vendem 150 mil unidades por ano no Brasil", 30 jul 2012</li>
+      <li><a href="https://pt.wikipedia.org/wiki/Tectoy" target="_blank" rel="noopener">Wikipédia, "Tectoy"</a>, e os verbetes "Master System" e "Zeebo"</li>
+      <li>Comunidade Mega Drive, "Tec Toy, a sua fundação", 27 nov 2023</li>
+      <li>Hardware.com.br, Street Fighter II no Master System, 21 out 2024</li>
+      <li>Canaltech, "Master System no Brasil: por que vendeu por tantos anos", 2025</li>
+      <li>Olhar Digital, "Master System comemora 30 anos no Brasil", 4 set 2019</li>
+      <li>Foto da miniatura do vídeo: Vitorperrut555, Wikimedia Commons, CC BY 4.0</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>Dossiê da Holeshot.</strong> As histórias que os games esqueceram, uma por mês, com vídeo no Bit Perdido.</p>
+  <nav aria-label="Links">
+    <a href="../">Todos os dossiês</a>
+    <a href="../../">Portfólio</a>
+    <a href="https://www.youtube.com/@bitperdidotv" target="_blank" rel="noopener">Bit Perdido no YouTube</a>
+  </nav>
+</footer>
+
+<style>.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = reduce || location.search.includes("still");
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- título na largura toda ---------- */
+  const fits = [...document.querySelectorAll("[data-fit]")];
+  function fitAll() {
+    for (const el of fits) {
+      const box = el.parentElement, cs = getComputedStyle(box);
+      const w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      el.style.fontSize = "100px";
+      el.style.fontSize = (100 * w / el.scrollWidth) + "px";
+    }
+  }
+
+  /* ---------- a TV: 132 cartuchos entrando na memória, numa tela de 256 × 192 ---------- */
+  const tv = $("[data-tv]"), ctx = tv.getContext("2d"), count = $("[data-count]");
+  const COLS = 12, ROWS = 11, CW = 16, CH = 12, GX = 4, GY = 4, OX = 10, OY = 10, TOTAL = 132;
+  function cart(i, hot) {
+    const x = OX + (i % COLS) * (CW + GX), y = OY + Math.floor(i / COLS) * (CH + GY);
+    ctx.fillStyle = hot ? "#e61b00" : "#f2f2f2";
+    ctx.fillRect(x + 2, y, CW - 4, 2);          // topo do cartucho
+    ctx.fillRect(x, y + 2, CW, CH - 2);          // corpo
+    ctx.fillStyle = hot ? "#fff" : "#e61b00";
+    ctx.fillRect(x + 3, y + 4, CW - 6, 5);       // etiqueta
+    ctx.fillStyle = "#000";
+    ctx.fillRect(x + 3, y + 10, CW - 6, 1);      // a fenda de baixo
+  }
+  function drawCarts(n) {
+    ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, 256, 192);
+    for (let i = 0; i < n; i++) cart(i, i === n - 1 && n === TOTAL);
+    count.textContent = String(n).padStart(3, "0");
+  }
+  if (still) drawCarts(TOTAL);
+  else {
+    const t0 = performance.now(), dur = 1600;
+    const tick = (now) => {
+      const p = clamp((now - t0) / dur, 0, 1);
+      drawCarts(Math.max(1, Math.round((1 - Math.pow(1 - p, 2)) * TOTAL)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- capa: a TV recua e o título sobe ---------- */
+  const hero = $(".hero");
+  function updateHero() {
+    if (reduce) return;
+    hero.style.setProperty("--hp", clamp(scrollY / (innerHeight * .9), 0, 1).toFixed(3));
+  }
+
+  /* ---------- a linha do tempo: a rolagem avança os anos ---------- */
+  const life = $("[data-life]"), yearEl = $("[data-year]"), eventEl = $("[data-event]"),
+        spanEl = $("[data-span]"), fill = $(".life__fill"), world = [...document.querySelectorAll("[data-world] li")];
+  const EVENTS = [
+    [1989, "O Master System chega oficialmente ao Brasil, feito em Manaus."],
+    [1990, "Chega o Mega Drive. Já são uns 280 mil Master System nas casas brasileiras."],
+    [1993, "A Nintendo chega oficialmente, pela Playtronic. Já era tarde."],
+    [1994, "Daniel Dazcal, o fundador da Tec Toy, morre aos 42 anos."],
+    [1997, "Crise: juros a 43%, Mappin e Mesbla sem pagar. A Tec Toy pede concordata."],
+    [2001, "A Sega anuncia que vai parar de fabricar consoles. O Master System continua."],
+    [2009, "Sai o Zeebo, e o Master System ganha uma versão nova com jogos na memória."],
+    [2012, "Master System e Mega Drive ainda vendem cerca de 150 mil por ano, juntos."],
+    [2015, "Ainda dá para comprar um Master System novo, com 132 jogos na memória."],
+  ];
+  let lastYear = 0;
+  function setYear(y, p) {
+    fill.parentElement.parentElement.style.setProperty("--lp", p.toFixed(3));
+    if (y === lastYear) return;
+    lastYear = y;
+    yearEl.textContent = y;
+    const ev = EVENTS.filter(([ey]) => ey <= y).pop();
+    eventEl.textContent = ev[1];
+    const n = y - 1989;
+    spanEl.textContent = n === 1 ? "1 ano" : `${n} anos`;
+    world.forEach((li) => li.classList.toggle("is-in", +li.dataset.y <= y));
+  }
+  function updateLife() {
+    if (reduce) { setYear(2015, 1); return; }
+    const r = life.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+    setYear(Math.round(1989 + p * 26), p);
+  }
+
+  /* ---------- vídeo: só carrega o YouTube quando a pessoa clica ---------- */
+  const player = $("[data-video]");
+  player.querySelector("button").addEventListener("click", () => {
+    const id = player.dataset.video;
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="No Brasil, a Sega venceu a Nintendo. Eis como" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+
+  let raf = 0;
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; updateHero(); updateLife(); }); }, { passive: true });
+  addEventListener("resize", () => { fitAll(); updateLife(); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fitAll(); updateLife(); });
+  fitAll(); updateHero(); updateLife();
+})();
+</script>
+</body>
+</html>

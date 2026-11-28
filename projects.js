@@ -28,6 +28,24 @@ const PROFILE = {
 
 const PROJECTS = [
   {
+    title: "Dossiês",
+    category: "Publicação",
+    featured: true,
+    kind: "Publicação interativa sobre games",
+    year: 2026,
+    status: "construcao",
+    summary:
+      "Uma série sobre as histórias que os games esqueceram, um dossiê por mês. Cada um é uma página para explorar, com pesquisa, ficha técnica e fontes, e vira vídeo no Bit Perdido. O primeiro conta como a Tectoy fez a Sega vencer a Nintendo no Brasil.",
+    stack: ["Pesquisa", "Texto", "Design interativo", "Canvas"],
+    url: "dossies/",
+    urlLabel: "Ler os dossiês",
+    media: {
+      src: "assets/dossies.webp",
+      alt: "Capa do dossiê da Tectoy: o título TECTOY em branco na frente de uma tela de TV com 132 cartuchos em pixel art.",
+      shape: "landscape",
+    },
+  },
+  {
     title: "Contado",
     category: "Apps",
     featured: true,
@@ -105,7 +123,7 @@ const PROJECTS = [
 ];
 
 /* Ordem dos grupos no índice. Categoria nova? Acrescente aqui. */
-const CATEGORIES = ["Apps", "Conteúdo", "Marcas e produtos", "Ferramentas"];
+const CATEGORIES = ["Publicação", "Apps", "Conteúdo", "Marcas e produtos", "Ferramentas"];
 
 /* As etapas de um projeto, na ordem em que acontecem. Aparecem na seção Sobre. */
 const CAPABILITIES = [

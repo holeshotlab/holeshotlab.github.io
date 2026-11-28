@@ -61,8 +61,11 @@
     return `<span class="dot ${s.dot}" aria-hidden="true"></span>${s.label}`;
   };
   const ARROW = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  // todo projeto abre em nova aba, inclusive os dossiês: o portfólio continua aberto atrás
+  const linkAttrs = () => ` target="_blank" rel="noopener"`;
+  const newTab = () => `<span class="sr-only"> (abre em nova aba)</span>`;
   const ext = (p, cls, text) =>
-    `<a class="${cls}" href="${p.url}" target="_blank" rel="noopener">${text}<span class="sr-only"> (abre em nova aba)</span></a>`;
+    `<a class="${cls}" href="${p.url}"${linkAttrs(p.url)}>${text}${newTab(p.url)}</a>`;
 
   const featured = PROJECTS.filter((p) => p.featured && p.media);
   $("[data-track]").innerHTML = featured
@@ -99,7 +102,7 @@
       <span class="row__status">${status(p)}</span>
       <span class="row__go">${p.url ? ARROW : ""}</span>`;
     return p.url
-      ? `<li><a class="row" href="${p.url}" target="_blank" rel="noopener">${inner}<span class="sr-only"> (abre em nova aba)</span></a></li>`
+      ? `<li><a class="row" href="${p.url}"${linkAttrs(p.url)}>${inner}${newTab(p.url)}</a></li>`
       : `<li><div class="row row--static">${inner}</div></li>`;
   };
   const index = $("[data-index]");

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dossiês. Histórias que os games esqueceram | Holeshot</title>
+<meta name="description" content="Uma série da Holeshot sobre as histórias que os games esqueceram. Um dossiê interativo por mês, com pesquisa, ficha técnica e fontes." />
+<link rel="canonical" href="https://holeshotlab.github.io/dossies/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://holeshotlab.github.io/dossies/" />
+<meta property="og:title" content="Dossiês da Holeshot" />
+<meta property="og:description" content="As histórias que os games esqueceram. Um dossiê interativo por mês." />
+<meta property="og:image" content="https://holeshotlab.github.io/dossies/tectoy/og.jpg" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#000000" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+<style>
+  /* A coleção segue o visual dos dossiês: só preto e vermelho. */
+  :root {
+    --led: #ff1e0a; --text: #ff6a55; --dim: #6e140b; --line: #2c0703;
+    --pad: clamp(20px, 4vw, 56px);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100svh; display: flex; flex-direction: column;
+    background: #000; color: var(--text);
+    font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 100;
+    font-size: clamp(17px, 1.15vw, 19px); line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+  }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--led); outline-offset: 3px; }
+  ::selection { background: var(--led); color: #000; }
+
+  .bar {
+    display: flex; justify-content: space-between; gap: 16px; padding: 20px var(--pad);
+    font-size: 14px; font-weight: 500; font-variation-settings: "wdth" 118;
+  }
+  .bar a { text-decoration: none; color: #fff; }
+  .bar a:hover { color: var(--led); }
+
+  .head { padding: clamp(48px, 10vw, 140px) var(--pad) clamp(32px, 4vw, 56px); }
+  .display {
+    margin: 0; color: var(--led);
+    font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase;
+    line-height: .82; letter-spacing: -.01em; font-size: clamp(88px, 21vw, 360px);
+  }
+  .head p { margin: clamp(20px, 2.4vw, 32px) 0 0; max-width: 48ch; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; }
+
+  .list { list-style: none; margin: 0; padding: 0 var(--pad); border-bottom: 1px solid var(--line); }
+  .item {
+    display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 24px; align-items: baseline;
+    padding: 22px 0; border-top: 1px solid var(--dim); text-decoration: none;
+  }
+  .item__n { font-size: 15px; font-weight: 600; font-variation-settings: "wdth" 118; color: var(--led); font-variant-numeric: tabular-nums; }
+  .item__name {
+    display: block; color: var(--led);
+    font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase;
+    font-size: clamp(44px, 6.4vw, 104px); line-height: .9;
+    transition: transform 300ms var(--ease-out);
+  }
+  .item__line { display: block; margin-top: 8px; max-width: 52ch; }
+  .item__meta { font-size: 15px; font-variation-settings: "wdth" 118; white-space: nowrap; }
+  a.item:hover .item__name { transform: translateX(10px); }
+  /* o próximo dossiê aparece vazado: só o contorno da letra */
+  .item--soon .item__name { color: transparent; -webkit-text-stroke: 1px var(--text); }
+  @supports not (-webkit-text-stroke: 1px red) { .item--soon .item__name { color: var(--text); } }
+  .item--soon .item__n { color: var(--text); }
+
+  .foot {
+    margin-top: auto; padding: 28px var(--pad) 36px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 15px;
+  }
+  .foot p { margin: 0; max-width: 52ch; }
+  .foot nav { display: flex; gap: 24px; }
+
+  @media (max-width: 640px) {
+    .item { grid-template-columns: 1fr; gap: 6px; }
+    .item__meta { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) { .item__name { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../">Holeshot</a>
+  <span>Um dossiê por mês</span>
+</header>
+
+<main>
+  <section class="head" aria-labelledby="titulo">
+    <h1 class="display" id="titulo">Dossiês</h1>
+    <p>As histórias que os games esqueceram, contadas em páginas que dá vontade de explorar. Com pesquisa, ficha técnica e fontes.</p>
+  </section>
+
+  <ol class="list">
+    <li>
+      <a class="item" href="tectoy/" target="_blank" rel="noopener">
+        <span class="item__n">01</span>
+        <span>
+          <span class="item__name">Tectoy</span>
+          <span class="item__line">Como a Sega venceu a Nintendo no Brasil e o Master System ficou mais de 25 anos nas lojas.</span>
+        </span>
+        <span class="item__meta">Brasil, 1987 a 2015</span>
+      </a>
+    </li>
+    <li>
+      <div class="item item--soon">
+        <span class="item__n">02</span>
+        <span><span class="item__name">Em breve</span></span>
+        <span class="item__meta">No próximo mês</span>
+      </div>
+    </li>
+  </ol>
+</main>
+
+<footer class="foot">
+  <p>Uma série da Holeshot. Cada dossiê também vira vídeo no Bit Perdido.</p>
+  <nav aria-label="Links">
+    <a href="../">Portfólio</a>
+    <a href="https://www.youtube.com/@bitperdidotv" target="_blank" rel="noopener">Bit Perdido no YouTube</a>
+  </nav>
+</footer>
+</body>
+</html>
