@@ -66,6 +66,7 @@
     display: flex; justify-content: space-between; gap: 16px; padding: 20px var(--pad);
     font-size: 14px; font-weight: 500; font-variation-settings: "wdth" 118;
   }
+  .bar a, .foot nav a { display: inline-block; padding: 12px 0; margin: -12px 0; } /* área de toque de 44 px sem mudar o desenho: o padding cresce, a margem negativa compensa */
   .bar a { text-decoration: none; }
   .bar span { color: var(--grey); }
 
@@ -256,6 +257,8 @@
     .bar .bar__mid { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .video__play { transition: none; }
+    .video__player button:hover .video__play { transform: none; }
     .life { height: auto; }
     .life__stage { position: relative; height: auto; }
     .life__world li { opacity: 1; transition: none; }

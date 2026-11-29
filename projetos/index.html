@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todos os projetos | Holeshot</title>
+  <meta name="description" content="Todos os projetos da Holeshot: dossiês sobre games, apps, conteúdo, marcas e ferramentas, do zero até estar no ar." />
+  <link rel="canonical" href="https://holeshotlab.github.io/projetos/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://holeshotlab.github.io/projetos/" />
+  <meta property="og:title" content="Todos os projetos | Holeshot" />
+  <meta property="og:description" content="Dossiês, apps, conteúdo, marcas e ferramentas, do zero até estar no ar." />
+  <meta property="og:image" content="https://holeshotlab.github.io/assets/og.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .all { padding: calc(64px + clamp(40px, 6vw, 88px)) var(--pad) 0; min-height: 80svh; }
+    .all__title { font-size: 20vw; padding-bottom: 2vw; }
+    .all__title sup { font-size: .14em; vertical-align: top; color: var(--red); margin-left: .1em; font-variant-numeric: tabular-nums; }
+    .all__head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+      padding-top: 20px; margin-bottom: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line);
+    }
+    .all__head p { max-width: 46ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; }
+    .row__kind { display: block; color: var(--white); font-size: 14px; font-variation-settings: "wdth" 118; margin-bottom: 4px; }
+    .all__back { padding: clamp(56px, 7vw, 100px) var(--pad) clamp(40px, 5vw, 72px); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lista">Pular para a lista</a>
+
+  <header class="nav is-scrolled">
+    <a class="nav__name" href="../">Holeshot</a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="../#projetos">Destaques</a>
+      <a href="../dossies/">Dossiês</a>
+      <a class="nav__long" href="../#sobre">Sobre</a>
+      <a href="../#contato">Contato</a>
+    </nav>
+    <p class="nav__clock">Todos os projetos</p>
+  </header>
+
+  <main class="all">
+    <h1 class="display all__title" aria-label="Projetos">
+      <span class="fit" aria-hidden="true">Projetos<sup data-total></sup></span>
+    </h1>
+    <div class="all__head">
+      <p>Tudo que já saiu do papel e o que está saindo agora: dossiês, apps, conteúdo, marcas e ferramentas.</p>
+      <div class="filters" data-filters role="group" aria-label="Filtrar por tipo"></div>
+    </div>
+    <div id="lista" data-index></div>
+    <p class="all__back"><a class="hero__down" href="../">Voltar ao início</a></p>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year>2026</span> Holeshot</p>
+    <a href="../agencias/">Para agências</a>
+  </footer>
+
+  <script src="../projects.js"></script>
+  <script src="../projetos.js"></script>
+</body>
+</html>

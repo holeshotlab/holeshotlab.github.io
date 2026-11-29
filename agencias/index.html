@@ -46,7 +46,7 @@
     .ag-cta:hover { background: var(--white); color: var(--black); }
 
     /* trabalhos */
-    .ag-work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .ag-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) 24px; }
     .ag-card { display: flex; flex-direction: column; gap: 14px; }
     .ag-card__media { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); background: #0d0d0d; }
     .ag-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
@@ -150,7 +150,14 @@
           <h3 class="display">Arcada Odontologia</h3>
           <p class="ag-card__kind">Demonstração para clínica odontológica</p>
           <p>Landing page de implante dentário para tráfego pago, com agendamento pelo WhatsApp. A marca é fictícia.</p>
-          <p class="ag-card__note">Link no ar em breve</p>
+          <a class="ag-card__link" href="https://arcada-odonto-demo.holeshot-lab.workers.dev/" target="_blank" rel="noopener">Ver a página<span class="sr-only"> (abre em nova aba)</span></a>
+        </article>
+        <article class="ag-card">
+          <div class="ag-card__media"><img src="img/forno-aberto.webp" alt="Topo da página de vendas do Forno Aberto: título “Aprenda a fazer bolos caseiros e comece a vender”, botão verde para entrar no curso e a foto de uma confeiteira decorando um bolo." loading="lazy" /></div>
+          <h3 class="display">Forno Aberto</h3>
+          <p class="ag-card__kind">Demonstração para curso online</p>
+          <p>Página de vendas de um curso de confeitaria para infoprodutor, do anúncio no Instagram até o checkout. A marca é fictícia.</p>
+          <a class="ag-card__link" href="https://forno-aberto-demo.holeshot-lab.workers.dev/" target="_blank" rel="noopener">Ver a página<span class="sr-only"> (abre em nova aba)</span></a>
         </article>
         <article class="ag-card">
           <div class="ag-card__media"><img src="../assets/recorte.webp" alt="Página de vendas do Recorte: título “Só o que cai na prova de Policial Penal de PE” e o botão do kit." loading="lazy" /></div>

@@ -306,7 +306,16 @@ h1, h2, h3, p { margin: 0; }
 }
 .project__link:hover { background: var(--white); color: var(--black); }
 
-/* --- Índice --- */
+/* --- Depois da vitrine: o botão para a página com todos os projetos --- */
+.work__more {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  margin: clamp(48px, 6vw, 96px) var(--pad) 0; padding-top: 20px; border-top: 1px solid var(--line);
+}
+.work__more p { color: var(--grey); max-width: 46ch; }
+.work__more sup { color: var(--red); font-variant-numeric: tabular-nums; }
+.hero__down:hover sup { color: inherit; }
+
+/* --- Índice (página /projetos) --- */
 .index { padding: clamp(80px, 10vw, 140px) var(--pad) 0; }
 .index__head {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
@@ -316,7 +325,7 @@ h1, h2, h3, p { margin: 0; }
 
 .filters { display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
 .filter {
-  padding: 12px 16px; white-space: nowrap;
+  min-height: 44px; padding: 12px 16px; white-space: nowrap;
   font-size: 13px; font-weight: 500; font-variation-settings: "wdth" 118; color: var(--grey);
   border-right: 1px solid var(--line);
   transition: color 200ms var(--ease-out), background 200ms var(--ease-out);
@@ -446,7 +455,7 @@ a.row:hover .arrow { transform: translate(3px, -3px); }
   padding: 20px var(--pad);
   color: var(--grey);
 }
-.footer a { color: var(--white); }
+.footer a { color: var(--white); display: inline-block; padding: 12px 0; margin: -12px 0; } /* área de toque de 44 px sem mudar o desenho: o padding cresce, a margem negativa compensa */
 
 /* ==========================================================================
    Responsivo
@@ -463,6 +472,8 @@ a.row:hover .arrow { transform: translate(3px, -3px); }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .nav__links { gap: 14px; }
+  /* filtros numa linha só, com rolagem lateral dentro da própria faixa */
+  .filters { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: thin; }
   .nav__agency, .nav__long { display: none; } /* no celular: Projetos, Dossiês e Contato; o resto fica no rodapé e na rolagem */
   .hero__meta { flex-direction: column; gap: 8px; }
   .hero__foot { grid-template-columns: 1fr; }
