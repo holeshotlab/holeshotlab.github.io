@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261129h" />
   <style>
     .all { padding: calc(64px + clamp(40px, 6vw, 88px)) var(--pad) 0; min-height: 80svh; }
     .all__title { font-size: 20vw; padding-bottom: 2vw; }
@@ -36,13 +36,15 @@
 
   <header class="nav is-scrolled">
     <a class="nav__name" href="../">Holeshot</a>
-    <nav class="nav__links" aria-label="Seções">
+    <nav class="nav__links" id="nav-links" aria-label="Seções">
       <a href="../#projetos">Destaques</a>
       <a href="../dossies/">Dossiês</a>
       <a class="nav__long" href="../#sobre">Sobre</a>
       <a href="../#contato">Contato</a>
+      <a class="nav__agency" href="../agencias/">Para agências</a>
     </nav>
     <p class="nav__clock">Todos os projetos</p>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </header>
 
   <main class="all">
@@ -62,7 +64,9 @@
     <a href="../agencias/">Para agências</a>
   </footer>
 
-  <script src="../projects.js"></script>
-  <script src="../projetos.js"></script>
+  <script src="../projects.js?v=20261129h"></script>
+  <script src="../projetos.js?v=20261129h"></script>
+  <script src="../menu.js?v=20261129h"></script>
+  <script src="../fx.js?v=20261129h"></script>
 </body>
 </html>

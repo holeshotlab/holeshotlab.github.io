@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261129h" />
   <style>
     /* Página da segunda porta: mesma identidade do portfólio, tom de proposta comercial. */
     .ag { padding-top: 64px; }
@@ -94,7 +94,51 @@
     .ag-std span { color: var(--grey); }
 
     .ag .contact { margin-top: clamp(80px, 10vw, 160px); }
+
+    /* botões: o principal é vermelho */
+    .ag-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .ag-cta--main { background: var(--red); border-color: var(--red); color: var(--white); }
+    .ag-cta--main:hover { background: var(--white); border-color: var(--white); color: var(--black); }
+
+    /* teste grátis */
+    .ag-offer {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end;
+      padding: clamp(28px, 4vw, 48px); border: 1px solid var(--red);
+    }
+    .ag-offer h2 { grid-column: 1 / 7; font-size: clamp(44px, 6vw, 96px); }
+    .ag-offer__body { grid-column: 8 / -1; display: grid; gap: 20px; justify-items: start; }
+    .ag-offer__body p { max-width: 46ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; }
+
+    /* depois de cada bloco, uma saída para o próximo passo */
+    .ag-next {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+      margin-top: clamp(40px, 5vw, 64px); padding-top: 20px; border-top: 1px solid var(--line);
+    }
+    .ag-next p { max-width: 56ch; }
+    .ag-next b { color: var(--white); font-weight: 600; }
+
+    .ag-card__score { color: var(--white); font-size: 15px; }
+    .ag-card__score b { color: var(--red); font-weight: 700; }
+    .ag-margin { margin-top: auto; padding-top: 8px; color: var(--white); font-weight: 600; }
+
+    /* dúvidas: abrem e fecham pelo mouse e pelo teclado */
+    .ag-faq { border-top: 1px solid var(--line); }
+    .ag-faq details { border-bottom: 1px solid var(--line); }
+    .ag-faq summary {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      min-height: 56px; padding: 14px 0; cursor: pointer; list-style: none;
+      font-size: clamp(18px, 1.5vw, 22px); font-weight: 600;
+    }
+    .ag-faq summary::-webkit-details-marker { display: none; }
+    .ag-faq summary::after { content: "+"; color: var(--red); font-size: 28px; font-weight: 400; line-height: 1; }
+    .ag-faq details[open] summary::after { content: "\2212"; }
+    .ag-faq details p { max-width: 62ch; color: var(--grey); padding: 0 0 20px; }
+    .ag-who { margin-top: clamp(28px, 3vw, 40px); color: var(--grey); }
+    .ag-who a { color: var(--white); border-bottom: 1px solid currentColor; }
+    .ag-who a:hover { color: var(--red); }
     .contact__note { color: #4d4d4d; max-width: 40ch; }
+    .ag-inline { color: var(--white); border-bottom: 1px solid currentColor; }
+    .ag-inline:hover { color: var(--red); }
 
     @media (max-width: 900px) {
       .ag-work, .ag-plans { grid-template-columns: 1fr; }
@@ -103,6 +147,7 @@
       .ag-steps { grid-template-columns: 1fr; }
       .ag-steps li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
       .ag-head { flex-direction: column; gap: 10px; }
+      .ag-offer h2, .ag-offer__body { grid-column: 1 / -1; }
       .ag-head p { text-align: left; }
     }
     @media (max-width: 560px) {
@@ -118,24 +163,39 @@
 
   <header class="nav is-scrolled">
     <a class="nav__name" href="../">Holeshot</a>
-    <nav class="nav__links" aria-label="Seções">
+    <nav class="nav__links" id="nav-links" aria-label="Seções">
       <a href="#trabalhos">Trabalhos</a>
       <a href="#pacotes">Pacotes</a>
       <a class="nav__long" href="#como-funciona">Como funciona</a>
+      <a class="nav__long" href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
     </nav>
     <p class="nav__clock">Para agências</p>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </header>
 
   <main class="ag">
     <section class="ag-hero" aria-labelledby="titulo">
-      <h1 class="display" id="titulo" aria-label="Landing pages para agências">
-        <span class="fit" aria-hidden="true">Landing pages</span>
-        <span class="fit" aria-hidden="true">para agências</span>
+      <h1 class="display" id="titulo" aria-label="Vocês vendem, eu entrego">
+        <span class="fit" aria-hidden="true">Vocês vendem,</span>
+        <span class="fit" aria-hidden="true">eu entrego.</span>
       </h1>
       <div class="ag-hero__foot">
-        <p>Vocês vendem e atendem o cliente. Eu entrego a página pronta, com a marca de vocês, em 5 dias úteis e por preço fixo.</p>
-        <a class="ag-cta" href="#contato">Pedir um orçamento</a>
+        <p>Landing pages com a marca da sua agência, prontas em 5 dias úteis e por <span class="hl">preço fixo</span>. Vocês revendem com a margem que quiserem, e eu nunca falo com o seu cliente.</p>
+        <div class="ag-ctas">
+          <a class="ag-cta ag-cta--main" href="#teste">Testar de graça</a>
+          <a class="ag-cta" href="#pacotes">Ver pacotes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ag-section" id="teste" aria-labelledby="teste-t">
+      <div class="ag-offer">
+        <h2 class="display" id="teste-t">Teste antes de pagar</h2>
+        <div class="ag-offer__body">
+          <p>Mande o link de uma página de um cliente seu. Eu refaço o topo dela e te mando a imagem, <span class="hl">de graça</span> e sem compromisso. Assim você vê o padrão antes de fechar qualquer coisa.</p>
+          <a class="ag-cta ag-cta--main" href="mailto:holeshot.lab@proton.me?subject=Topo%20gr%C3%A1tis%20de%20uma%20p%C3%A1gina&amp;body=Link%20da%20p%C3%A1gina%20do%20cliente%3A%20%0AAg%C3%AAncia%3A%20%0A">Mandar o link por e-mail</a>
+        </div>
       </div>
     </section>
 
@@ -157,7 +217,16 @@
           <h3 class="display">Forno Aberto</h3>
           <p class="ag-card__kind">Demonstração para curso online</p>
           <p>Página de vendas de um curso de confeitaria para infoprodutor, do anúncio no Instagram até o checkout. A marca é fictícia.</p>
+          <p class="ag-card__score"><b>98 a 100</b> em Desempenho e <b>100</b> em Acessibilidade no PageSpeed</p>
           <a class="ag-card__link" href="https://forno-aberto-demo.holeshot-lab.workers.dev/" target="_blank" rel="noopener">Ver a página<span class="sr-only"> (abre em nova aba)</span></a>
+        </article>
+        <article class="ag-card">
+          <div class="ag-card__media"><img src="img/vitrine-no-celular.webp" alt="Topo da página do Vitrine no Celular: título “A foto do seu produto, feita no seu celular.”, botão verde para entrar no grupo do WhatsApp e uma tira de fotos do mesmo frasco, da foto amarela à certa." loading="lazy" /></div>
+          <h3 class="display">Vitrine no Celular</h3>
+          <p class="ag-card__kind">Demonstração para evento gratuito</p>
+          <p>Página de captação para um aulão ao vivo, com entrada no grupo do WhatsApp e o antes e depois das fotos. A marca é fictícia.</p>
+          <p class="ag-card__score"><b>100</b> em Desempenho, Acessibilidade e Boas práticas no PageSpeed</p>
+          <a class="ag-card__link" href="https://vitrine-no-celular.holeshot-lab.workers.dev/" target="_blank" rel="noopener">Ver a página<span class="sr-only"> (abre em nova aba)</span></a>
         </article>
         <article class="ag-card">
           <div class="ag-card__media"><img src="../assets/recorte.webp" alt="Página de vendas do Recorte: título “Só o que cai na prova de Policial Penal de PE” e o botão do kit." loading="lazy" /></div>
@@ -166,12 +235,10 @@
           <p>Página de vendas, página gratuita de entrada e criativos de anúncio para um kit de estudos para concurso.</p>
           <a class="ag-card__link" href="https://recorteconcursos.pages.dev" target="_blank" rel="noopener">Ver a página<span class="sr-only"> (abre em nova aba)</span></a>
         </article>
-        <article class="ag-card">
-          <div class="ag-card__media ag-card__media--soon">Em produção</div>
-          <h3 class="display">Contado</h3>
-          <p class="ag-card__kind">App da Holeshot</p>
-          <p>Página de apresentação do app de finanças pessoais, para levar quem chega do anúncio direto ao download.</p>
-        </article>
+      </div>
+      <div class="ag-next">
+        <p>Quer ver esse padrão numa página de um cliente seu?</p>
+        <a class="ag-cta ag-cta--main" href="mailto:holeshot.lab@proton.me?subject=Topo%20gr%C3%A1tis%20de%20uma%20p%C3%A1gina&amp;body=Link%20da%20p%C3%A1gina%20do%20cliente%3A%20%0AAg%C3%AAncia%3A%20%0A">Pedir o topo grátis</a>
       </div>
     </section>
 
@@ -189,6 +256,7 @@
             <li>Pronta para celular</li>
             <li>Prévia em 3 dias úteis, final em 5</li>
           </ul>
+          <p class="ag-margin">Vocês cobram de R$ 1.200 a R$ 1.500 do cliente.</p>
         </article>
         <article class="ag-plan">
           <h3 class="display">Página de vendas</h3>
@@ -198,6 +266,7 @@
             <li>Pronta para celular</li>
             <li>Prévia em 5 dias úteis, final em 7</li>
           </ul>
+          <p class="ag-margin">Página sob medida assim sai de R$ 1.200 a R$ 3.000 no mercado.</p>
         </article>
         <article class="ag-plan">
           <h3 class="display">Mensal</h3>
@@ -207,6 +276,7 @@
             <li>Fila de 5 dias úteis por página</li>
             <li>Para quem roda campanha nova todo mês</li>
           </ul>
+          <p class="ag-margin">Sai a R$ 600 por página.</p>
         </article>
       </div>
       <div class="ag-extras">
@@ -218,6 +288,10 @@
           <li><b>Integrações:</b> eu colo os códigos que vocês mandarem, como pixel, formulário e checkout.</li>
         </ul>
       </div>
+      <div class="ag-next">
+        <p><b>Sem risco:</b> vocês pagam 50% para começar e só pagam o resto se aprovarem a prévia.</p>
+        <a class="ag-cta ag-cta--main" href="mailto:holeshot.lab@proton.me?subject=Or%C3%A7amento%20de%20landing%20page&amp;body=Ag%C3%AAncia%3A%20%0ANicho%20do%20cliente%3A%20%0APacote%3A%20%0APrazo%3A%20%0A">Pedir orçamento</a>
+      </div>
     </section>
 
     <section class="ag-section" id="como-funciona" aria-labelledby="como-t">
@@ -226,11 +300,11 @@
         <p>Tudo por escrito, sem reunião. Eu nunca falo com o cliente de vocês.</p>
       </div>
       <ol class="ag-steps">
-        <li><h3>Briefing</h3><p>Vocês mandam texto, logo, cores, referências, pixel e prazo.</p></li>
+        <li><h3>Briefing</h3><p>Vocês mandam texto, logo, cores, referências, pixel e prazo pelo <a class="ag-inline" href="briefing/">formulário de briefing</a>.</p></li>
         <li><h3>Entrada</h3><p>Pix de 50% para a página entrar na fila.</p></li>
         <li><h3>Prévia</h3><p>Link de teste, vídeo da página no celular e prints para mostrar ao cliente.</p></li>
         <li><h3>Ajustes</h3><p>Uma rodada, com tudo reunido numa lista só.</p></li>
-        <li><h3>Entrega</h3><p>Pix final e a pasta pronta, com um guia para publicar em qualquer hospedagem.</p></li>
+        <li><h3>Entrega</h3><p>Aprovou a prévia, Pix final e a pasta pronta, com um guia para publicar em qualquer hospedagem.</p></li>
       </ol>
     </section>
 
@@ -248,12 +322,41 @@
       </ul>
     </section>
 
+    <section class="ag-section" id="duvidas" aria-labelledby="duvidas-t">
+      <div class="ag-head">
+        <h2 class="display" id="duvidas-t">Dúvidas</h2>
+      </div>
+      <div class="ag-faq">
+        <details>
+          <summary>Funciona no site do meu cliente?</summary>
+          <p>Sim. A página é HTML puro e sobe em qualquer hospedagem: Hostinger, HostGator, Cloudflare ou uma subpasta do site que ele já tem, mesmo que seja WordPress. Eu não monto dentro do Elementor.</p>
+        </details>
+        <details>
+          <summary>Meu cliente vai saber que foi outra pessoa que fez?</summary>
+          <p>Não. É marca branca: não tem assinatura minha na página nem no código, e eu nunca falo com o seu cliente.</p>
+        </details>
+        <details>
+          <summary>E se o cliente pedir alteração?</summary>
+          <p>Uma rodada de ajustes está incluída, com tudo reunido numa lista só. Cada lista extra custa R$ 100.</p>
+        </details>
+        <details>
+          <summary>Quem hospeda a página?</summary>
+          <p>A agência ou o cliente. Eu entrego a pasta pronta com um guia de publicação. Se preferirem, eu publico e ligo o domínio por R$ 100.</p>
+        </details>
+        <details>
+          <summary>E o texto da página?</summary>
+          <p>Vocês mandam o texto pronto. Se quiserem que eu escreva, são R$ 300 a mais.</p>
+        </details>
+      </div>
+      <p class="ag-who">Quem faz: <a href="../" target="_blank" rel="noopener">Holeshot<span class="sr-only"> (abre em nova aba)</span></a>, estúdio de produtos digitais. As mesmas mãos do Recorte, do Contado e dos dossiês.</p>
+    </section>
+
     <section class="contact" id="contato" aria-labelledby="contato-t">
       <p class="contact__kicker">Para começar</p>
       <h2 class="contact__title" id="contato-t" aria-label="Pedir orçamento"><span class="fit" aria-hidden="true">Pedir orçamento</span></h2>
       <div class="contact__foot">
-        <a class="contact__mail" href="mailto:holeshot.lab@proton.me?subject=Landing%20page%20para%20ag%C3%AAncia">holeshot.lab@proton.me</a>
-        <p class="contact__note">Conte o nicho do cliente e o prazo. Respondo por escrito em até um dia útil.</p>
+        <a class="contact__mail" href="mailto:holeshot.lab@proton.me?subject=Or%C3%A7amento%20de%20landing%20page&amp;body=Ag%C3%AAncia%3A%20%0ANicho%20do%20cliente%3A%20%0APacote%3A%20%0APrazo%3A%20%0A">holeshot.lab@proton.me</a>
+        <p class="contact__note">Conte o nicho do cliente, o pacote e o prazo. Ou mande o link de uma página para o teste grátis. Respondo por escrito em até um dia útil.</p>
       </div>
     </section>
   </main>
@@ -263,6 +366,8 @@
     <a href="../">Voltar ao portfólio</a>
   </footer>
 
+  <script src="../menu.js?v=20261129h"></script>
+  <script src="../fx.js?v=20261129h"></script>
   <script>
     // títulos que ocupam a largura toda, como no portfólio
     (() => {

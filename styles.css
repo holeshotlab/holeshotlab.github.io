@@ -129,6 +129,10 @@ h1, h2, h3, p { margin: 0; }
 .footer a:hover::after,
 .contact__links a:hover::after { transform: scaleX(1); transform-origin: left; }
 .nav__clock { justify-self: end; font-variant-numeric: tabular-nums; }
+.nav__menu {
+  display: none; justify-self: end; align-items: center; min-height: 44px; padding: 0 2px;
+  font-weight: 700; font-size: 14px; font-variation-settings: "wdth" 118;
+}
 .nav__clock time { font-weight: 700; }
 
 /* ==========================================================================
@@ -474,7 +478,22 @@ a.row:hover .arrow { transform: translate(3px, -3px); }
   .nav__links { gap: 14px; }
   /* filtros numa linha só, com rolagem lateral dentro da própria faixa */
   .filters { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: thin; }
-  .nav__agency, .nav__long { display: none; } /* no celular: Projetos, Dossiês e Contato; o resto fica no rodapé e na rolagem */
+  /* no celular os links vão para trás do botão "Menu" e abrem numa lista com todos eles */
+  .nav { grid-template-columns: 1fr auto; }
+  .nav__menu { display: inline-flex; }
+  .nav__links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 4px var(--pad) 12px;
+    background: inherit; border-bottom: 1px solid var(--line);
+  }
+  .nav.is-open .nav__links { display: flex; }
+  .nav .nav__links a {
+    display: block; padding: 14px 0; border-top: 1px solid var(--line);
+    font-size: 20px; font-variation-settings: "wdth" 100; font-weight: 600;
+  }
+  .nav .nav__links a::after { display: none; }
+  .nav.is-light .nav__links { border-bottom-color: var(--line-light); }
+  .nav.is-light .nav__links a { border-top-color: var(--line-light); }
   .hero__meta { flex-direction: column; gap: 8px; }
   .hero__foot { grid-template-columns: 1fr; }
   .hero__down { justify-self: start; }
@@ -541,3 +560,121 @@ body::after {
 .slide__media img { transform: translateX(calc(var(--d) * 4%)) scale(1.08); }
 .slide__media--portrait img { transform: translateX(calc(-50% + var(--d) * 30%)); }
 .showcase.is-pinned .slide__text .project__link { margin-top: 8px; }
+
+/* ==========================================================================
+   Movimento: textos que entram, sublinhado em pixel e transição entre páginas
+   (fx.js liga .fx-on; sem JS ou com "reduzir movimento", tudo aparece parado)
+   ========================================================================== */
+/* o texto sobe de dentro da própria caixa: o recorte acompanha o deslocamento,
+   então a janela visível fica parada enquanto as letras sobem */
+.fx-on .rv {
+  transform: translateY(100%);
+  clip-path: inset(-100% -4% 100% -4%);
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--rv-i, 0) * 90ms);
+}
+.fx-on .rv.is-in { transform: none; clip-path: inset(-12% -4% -12% -4%); }
+
+/* palavra-chave: um sublinhado vermelho que se desenha em blocos, como pixels */
+.hl {
+  background: linear-gradient(var(--red), var(--red)) 0 92% / 100% 0.14em no-repeat;
+}
+.fx-on .hl { background-size: 0% 0.14em; transition: background-size 640ms steps(12, end) 250ms; }
+.fx-on .hl.is-in { background-size: 100% 0.14em; }
+
+/* transição entre páginas do site: a tela sobe e uma cortina vermelha passa em degraus */
+@view-transition { navigation: auto; }
+::view-transition { background: var(--red); }
+::view-transition-old(root),
+::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: vt-out 340ms steps(6, end) both; }
+::view-transition-new(root) { animation: vt-in 380ms steps(7, end) 280ms both; }
+@keyframes vt-out { to { clip-path: inset(0 0 100% 0); } }
+@keyframes vt-in { from { clip-path: inset(100% 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+
+/* ==========================================================================
+   Vitrine como palco (computador): o nome do projeto gigante no centro,
+   e as imagens atravessando a tela de baixo para cima, em duas profundidades.
+   --k vem do JS: < 0 ainda vem, 0 a 1 é a vez do projeto, > 1 já passou.
+   ========================================================================== */
+.slide__ghost, .slide__lede { display: none; }
+.slide__n {
+  font-size: 0.14em; vertical-align: top; margin-left: 0.12em; position: relative; top: 0.55em;
+  color: var(--red); font-weight: 600; font-variation-settings: "wdth" 100;
+}
+
+.showcase.is-pinned .showcase__track { position: relative; display: block; flex: 1; padding: 0; }
+.showcase.is-pinned .slide { position: absolute; inset: 0; display: block; }
+
+/* cartões: o da frente, grande, e o de trás, menor, escuro e mais rápido */
+.showcase.is-pinned .slide__media,
+.showcase.is-pinned .slide__ghost {
+  display: block; position: absolute; left: 50%; top: 50%; max-height: none; overflow: hidden;
+  border: 1px solid var(--line); background: #0d0d0d;
+}
+.showcase.is-pinned .slide__media {
+  width: 30vw; aspect-ratio: 16 / 10;
+  transform: translate(-50%, -50%) translate(calc(var(--side) * 27vw), calc((0.5 - var(--k, 0)) * 92svh));
+}
+.showcase.is-pinned .slide__ghost {
+  width: 17vw; aspect-ratio: 16 / 10;
+  filter: grayscale(1) brightness(0.55);
+  transform: translate(-50%, -50%) translate(calc(var(--side) * -30vw), calc((0.5 - var(--k, 0)) * 150svh));
+}
+.showcase.is-pinned .slide__media--portrait,
+.showcase.is-pinned .slide__ghost--portrait { aspect-ratio: 9 / 16; }
+.showcase.is-pinned .slide__media--portrait { width: 15vw; }
+.showcase.is-pinned .slide__ghost--portrait { width: 9vw; }
+.showcase.is-pinned .slide__media img,
+.showcase.is-pinned .slide__ghost img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: top;
+  transform: none; border: 0; -webkit-mask-image: none; mask-image: none;
+}
+
+/* o texto: centralizado, por cima das imagens */
+.showcase.is-pinned .slide__text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  text-align: center; transform: none; opacity: 1; pointer-events: none;
+  z-index: 2;   /* o texto passa sempre por cima das imagens */
+}
+.showcase.is-pinned .slide__title { font-size: clamp(88px, 13vw, 240px); }
+.showcase.is-pinned .slide__meta { justify-content: center; }
+.showcase.is-pinned .slide__summary,
+.showcase.is-pinned .tags { display: none; }
+.showcase.is-pinned .slide__lede { display: block; max-width: 46ch; color: var(--grey); }
+.showcase.is-pinned .slide__text .project__link { margin-top: 8px; pointer-events: auto; }
+
+/* troca de projeto: o nome sobe de dentro da própria caixa, o resto aparece logo atrás */
+.showcase.is-pinned .slide__text > * {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), clip-path 500ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms;
+}
+.showcase.is-pinned .slide:not(.is-active) .slide__text > * {
+  transform: translateY(100%); clip-path: inset(-100% -5% 100% -5%); opacity: 0; pointer-events: none;
+}
+.showcase.is-pinned .slide.is-active .slide__text > * { clip-path: inset(-20% -5% -20% -5%); }
+.showcase.is-pinned .slide.is-active .slide__text > :nth-child(2) { transition-delay: 60ms; }
+.showcase.is-pinned .slide.is-active .slide__text > :nth-child(4) { transition-delay: 110ms; }
+.showcase.is-pinned .slide.is-active .slide__text > :last-child { transition-delay: 160ms; }
+
+
+/* Capa: a arte agora cobre a capa inteira e começa vazia; os pixels só aparecem
+   por onde o mouse passa (main.js). O nome fica sempre por cima. */
+.hero__art {
+  position: absolute; inset: 0; grid-area: auto; width: auto; margin: 0;
+  justify-self: stretch; align-self: stretch;   /* item absoluto de grade: sem isso ele encolhe a zero */
+  -webkit-mask-image: none; mask-image: none;
+  opacity: 1; transition: none;
+}
+.is-loaded .hero__art { opacity: 1; }
+@media (max-width: 900px) {
+  .hero__art { width: auto; margin: 0; -webkit-mask-image: none; mask-image: none; }
+  .is-loaded .hero__art { opacity: 1; }
+}

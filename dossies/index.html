@@ -87,6 +87,16 @@
     .item__meta { white-space: normal; }
   }
   @media (prefers-reduced-motion: reduce) { .item__name { transition: none; } }
+
+  /* transição entre páginas do site: a tela sobe e uma cortina vermelha passa em degraus */
+  @view-transition { navigation: auto; }
+  ::view-transition { background: #e61b00; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: vt-out 340ms steps(6, end) both; }
+  ::view-transition-new(root) { animation: vt-in 380ms steps(7, end) 280ms both; }
+  @keyframes vt-out { to { clip-path: inset(0 0 100% 0); } }
+  @keyframes vt-in { from { clip-path: inset(100% 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 </style>
 </head>
 <body>

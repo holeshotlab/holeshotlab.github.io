@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261129h" />
 </head>
 <body>
   <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -26,7 +26,7 @@
 
   <header class="nav">
     <a class="nav__name" href="#topo" data-name></a>
-    <nav class="nav__links" aria-label="Seções">
+    <nav class="nav__links" id="nav-links" aria-label="Seções">
       <a href="#projetos">Projetos</a>
       <a href="dossies/">Dossiês</a>
       <a class="nav__long" href="#sobre">Sobre</a>
@@ -34,6 +34,7 @@
       <a class="nav__agency" href="agencias/">Para agências</a>
     </nav>
     <p class="nav__clock"><span data-location></span> <time data-clock>--:--</time></p>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </header>
 
   <main id="topo">
@@ -41,7 +42,6 @@
       <div class="hero__art" aria-hidden="true"><canvas></canvas></div>
       <div class="hero__meta">
         <p data-role></p>
-        <p class="hero__live"><span class="dot dot--live" aria-hidden="true"></span><span data-live-count></span></p>
       </div>
 
       <h1 class="hero__title" id="hero-title">
@@ -81,7 +81,7 @@
     <section class="about" id="sobre" aria-labelledby="about-title">
       <h2 class="section-title" id="about-title">Sobre</h2>
       <p class="about__lead">
-        Pego uma ideia e entrego um produto no ar. Marca, texto, site e lançamento, do começo ao fim.
+        Pego uma ideia e entrego <span class="hl">um produto no ar</span>. Marca, texto, site e lançamento, do começo ao fim.
       </p>
       <div class="about__body">
         <p>
@@ -119,7 +119,9 @@
     <a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
   </footer>
 
-  <script src="projects.js"></script>
-  <script src="main.js"></script>
+  <script src="projects.js?v=20261129h"></script>
+  <script src="main.js?v=20261129h"></script>
+  <script src="menu.js?v=20261129h"></script>
+  <script src="fx.js?v=20261129h"></script>
 </body>
 </html>

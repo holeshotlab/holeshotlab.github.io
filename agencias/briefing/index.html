@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Briefing da landing page | Holeshot</title>
+  <meta name="description" content="Tudo o que a Holeshot precisa para montar a landing page do cliente da sua agência." />
+  <meta name="robots" content="noindex" />
+  <!-- Segurança: esta página não pode mandar dados para lugar nenhum.
+       Sem fetch, sem envio de formulário, sem script de fora. O texto sai só pelo e-mail ou WhatsApp de quem preenche. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css?v=20261129h" />
+  <style>
+    /* Briefing: um formulário que não envia nada para servidor nenhum.
+       Ele monta um texto organizado, que a agência manda por e-mail ou cola no WhatsApp. */
+    .bf { padding: calc(64px + clamp(40px, 6vw, 88px)) var(--pad) 0; }
+    .bf__title { font-size: 20vw; padding-bottom: 2vw; }
+    .bf__intro {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px;
+      padding-top: 20px; border-top: 1px solid var(--line);
+    }
+    .bf__intro p { max-width: 48ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; }
+    .bf__intro ul { color: var(--grey); }
+    .bf__intro li { padding: 8px 0; border-top: 1px solid var(--line); }
+    .bf__intro li:first-child { border-top: 0; padding-top: 0; }
+
+    .bf-form { max-width: 880px; margin-top: clamp(56px, 7vw, 100px); }
+    .bf-group { border: 0; margin: 0 0 clamp(48px, 6vw, 80px); padding: 0; min-width: 0; }
+    .bf-group > legend {
+      width: 100%; padding: 0 0 12px; margin-bottom: 24px; border-bottom: 1px solid var(--white);
+      font-size: clamp(32px, 4vw, 56px); font-weight: 800; line-height: 1;
+      font-variation-settings: "wdth" 62; text-transform: none;
+    }
+    .bf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .bf-grid .wide { grid-column: 1 / -1; }
+
+    .bf-field { display: grid; gap: 8px; align-content: start; }
+    .bf-field > label, .bf-field > .bf-label {
+      font-weight: 600; font-variation-settings: "wdth" 110; font-size: 16px;
+    }
+    .bf-req { color: var(--red); margin-left: 2px; }
+    .bf-hint { color: var(--grey); font-size: 15px; line-height: 1.4; }
+
+    .bf-field input[type="text"], .bf-field input[type="url"], .bf-field input[type="date"],
+    .bf-field input[type="email"], .bf-field textarea {
+      width: 100%; min-height: 48px; padding: 12px 14px;
+      background: #0d0d0d; color: var(--white); border: 1px solid #3a3a3a; border-radius: 0;
+      font: inherit; font-size: 17px; line-height: 1.4;
+    }
+    .bf-field textarea { min-height: 112px; resize: vertical; }
+    .bf-field input::placeholder, .bf-field textarea::placeholder { color: #6b6b6b; }
+    .bf-field input:hover, .bf-field textarea:hover { border-color: #5a5a5a; }
+    .bf-field input:focus-visible, .bf-field textarea:focus-visible {
+      outline: 2px solid var(--white); outline-offset: 0; border-color: var(--white);
+    }
+    .bf-field input[type="date"] { color-scheme: dark; }
+    .bf-field [aria-invalid="true"] { border-color: var(--red); }
+    .bf-error { color: #ff6a52; font-size: 15px; min-height: 0; }
+    .bf-error:empty { display: none; }
+
+    /* escolhas: blocos que se marcam inteiros */
+    .bf-choices { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+    .bf-choices legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-variation-settings: "wdth" 110; font-size: 16px; }
+    .bf-choice { position: relative; }
+    .bf-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .bf-choice span {
+      display: flex; align-items: center; min-height: 48px; padding: 10px 16px;
+      border: 1px solid #3a3a3a; background: #0d0d0d; transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .bf-choice input:hover + span { border-color: #6b6b6b; }
+    .bf-choice input:checked + span { background: var(--white); color: var(--black); border-color: var(--white); font-weight: 600; }
+    .bf-choice input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
+    .bf-choice small { margin-left: 8px; opacity: .7; font-size: 14px; }
+    .bf-choices[aria-invalid="true"] .bf-choice span { border-color: var(--red); }
+
+    .bf-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+      padding: 24px 0 0; border-top: 1px solid var(--line);
+    }
+    .bf-btn {
+      display: inline-flex; align-items: center; min-height: 52px; padding: 14px 22px;
+      border: 1px solid var(--white); font-weight: 600; font-variation-settings: "wdth" 118;
+      transition: background-color .15s, color .15s, border-color .15s;
+    }
+    .bf-btn:hover { background: var(--white); color: var(--black); }
+    .bf-btn--main { background: var(--red); border-color: var(--red); color: var(--white); }
+    .bf-btn--main:hover { background: var(--white); border-color: var(--white); color: var(--black); }
+    .bf-link { color: var(--grey); border-bottom: 1px solid currentColor; min-height: 44px; display: inline-flex; align-items: center; }
+    .bf-link:hover { color: var(--white); }
+    .bf-saved { color: var(--grey); font-size: 15px; }
+    .bf-check {
+      display: inline-flex; align-items: center; gap: 12px; min-height: 48px;
+      margin-bottom: clamp(32px, 4vw, 56px); cursor: pointer; color: var(--grey);
+    }
+    .bf-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--red); cursor: pointer; }
+    .bf-check:hover { color: var(--white); }
+
+    /* resultado */
+    .bf-out { scroll-margin-top: 88px; max-width: 880px; margin-top: clamp(40px, 5vw, 64px); padding: clamp(24px, 3vw, 40px); border: 1px solid var(--red); }
+    .bf-out[hidden] { display: none; }
+    .bf-out h2 { font-size: clamp(40px, 5vw, 72px); margin-bottom: 12px; }
+    .bf-out > p { max-width: 60ch; margin-bottom: 20px; }
+    .bf-out textarea {
+      width: 100%; min-height: 320px; padding: 14px; margin-bottom: 20px;
+      background: #0d0d0d; color: var(--white); border: 1px solid #3a3a3a; border-radius: 0;
+      font: inherit; font-size: 15px; line-height: 1.5; resize: vertical;
+    }
+    .bf-out .bf-actions { border-top: 0; padding-top: 0; }
+    .bf-status { color: var(--white); font-weight: 600; }
+
+    .bf-back { padding: clamp(56px, 7vw, 100px) 0 clamp(40px, 5vw, 72px); }
+
+    @media (max-width: 760px) {
+      .bf__intro, .bf-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#formulario">Pular para o formulário</a>
+
+  <header class="nav is-scrolled">
+    <a class="nav__name" href="../../">Holeshot</a>
+    <nav class="nav__links" id="nav-links" aria-label="Seções">
+      <a href="../#trabalhos">Trabalhos</a>
+      <a href="../#pacotes">Pacotes</a>
+      <a class="nav__long" href="../#como-funciona">Como funciona</a>
+      <a href="../#contato">Contato</a>
+    </nav>
+    <p class="nav__clock">Briefing</p>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  </header>
+
+  <main class="bf">
+    <h1 class="display bf__title" aria-label="Briefing">
+      <span class="fit" aria-hidden="true">Briefing</span>
+    </h1>
+    <div class="bf__intro">
+      <p>Preencham uma vez e eu começo sem precisar de reunião. Os campos com <span class="bf-req" aria-hidden="true">*</span> são obrigatórios; o resto ajuda a página a sair mais perto do que o cliente quer.</p>
+      <ul>
+        <li>Leva uns 10 minutos.</li>
+        <li>Nada é enviado sozinho: no fim, o formulário monta um texto que vocês mandam por e-mail ou WhatsApp. A página é travada para não mandar dados a lugar nenhum.</li>
+        <li>O rascunho fica só neste navegador, por até 7 dias, e é apagado quando vocês mandam o briefing.</li>
+        <li>Não mandem dados pessoais dos clientes finais, como lista de leads ou de pacientes. Pastas do Drive, compartilhem só com holeshot.lab@proton.me.</li>
+      </ul>
+    </div>
+
+    <form class="bf-form" id="formulario" novalidate>
+      <label class="bf-check">
+        <input type="checkbox" id="compartilhado" />
+        <span>Estou num computador compartilhado: não salvar rascunho</span>
+      </label>
+
+      <fieldset class="bf-group">
+        <legend>Agência</legend>
+        <div class="bf-grid">
+          <div class="bf-field">
+            <label for="agencia">Nome da agência<span class="bf-req" aria-hidden="true">*</span></label>
+            <input type="text" id="agencia" name="agencia" required autocomplete="organization" />
+            <p class="bf-error" id="agencia-erro"></p>
+          </div>
+          <div class="bf-field">
+            <label for="contato">Quem responde e por onde<span class="bf-req" aria-hidden="true">*</span></label>
+            <input type="text" id="contato" name="contato" required placeholder="Nome e WhatsApp ou e-mail" aria-describedby="contato-dica" />
+            <p class="bf-hint" id="contato-dica">É com essa pessoa que eu falo durante o projeto.</p>
+            <p class="bf-error" id="contato-erro"></p>
+          </div>
+          <fieldset class="bf-choices wide" id="pacote" aria-describedby="pacote-erro">
+            <legend>Pacote<span class="bf-req" aria-hidden="true">*</span></legend>
+            <label class="bf-choice"><input type="radio" name="pacote" value="Landing page (R$ 700)" required /><span>Landing page<small>R$ 700</small></span></label>
+            <label class="bf-choice"><input type="radio" name="pacote" value="Página de vendas (R$ 1.100)" /><span>Página de vendas<small>R$ 1.100</small></span></label>
+            <label class="bf-choice"><input type="radio" name="pacote" value="Mensal (R$ 1.800 por mês)" /><span>Mensal<small>R$ 1.800</small></span></label>
+            <p class="bf-error wide" id="pacote-erro"></p>
+          </fieldset>
+        </div>
+      </fieldset>
+
+      <fieldset class="bf-group">
+        <legend>Cliente e oferta</legend>
+        <div class="bf-grid">
+          <div class="bf-field">
+            <label for="cliente">Marca do cliente<span class="bf-req" aria-hidden="true">*</span></label>
+            <input type="text" id="cliente" name="cliente" required />
+            <p class="bf-error" id="cliente-erro"></p>
+          </div>
+          <div class="bf-field">
+            <label for="nicho">Nicho<span class="bf-req" aria-hidden="true">*</span></label>
+            <input type="text" id="nicho" name="nicho" required placeholder="Ex.: clínica odontológica, curso de confeitaria" />
+            <p class="bf-error" id="nicho-erro"></p>
+          </div>
+          <div class="bf-field wide">
+            <label for="oferta">O que a página vende ou oferece<span class="bf-req" aria-hidden="true">*</span></label>
+            <textarea id="oferta" name="oferta" required placeholder="Produto ou serviço, preço ou condição, e o que torna a oferta melhor que a do concorrente."></textarea>
+            <p class="bf-error" id="oferta-erro"></p>
+          </div>
+          <div class="bf-field wide">
+            <label for="publico">Para quem é</label>
+            <textarea id="publico" name="publico" placeholder="Quem clica no anúncio: idade, cidade, o que essa pessoa quer resolver e o que faz ela hesitar."></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="bf-group">
+        <legend>A página</legend>
+        <div class="bf-grid">
+          <fieldset class="bf-choices wide" id="objetivo" aria-describedby="objetivo-erro">
+            <legend>O que a pessoa faz na página<span class="bf-req" aria-hidden="true">*</span></legend>
+            <label class="bf-choice"><input type="radio" name="objetivo" value="Chamar no WhatsApp" required /><span>Chamar no WhatsApp</span></label>
+            <label class="bf-choice"><input type="radio" name="objetivo" value="Deixar o contato num formulário" /><span>Deixar o contato</span></label>
+            <label class="bf-choice"><input type="radio" name="objetivo" value="Comprar no checkout" /><span>Comprar no checkout</span></label>
+            <label class="bf-choice"><input type="radio" name="objetivo" value="Se inscrever num evento ou grupo" /><span>Se inscrever num evento</span></label>
+            <p class="bf-error wide" id="objetivo-erro"></p>
+          </fieldset>
+          <div class="bf-field wide">
+            <label for="destino">Para onde vão os contatos<span class="bf-req" aria-hidden="true">*</span></label>
+            <input type="text" id="destino" name="destino" required placeholder="Número do WhatsApp, link do checkout ou do grupo" aria-describedby="destino-dica" />
+            <p class="bf-hint" id="destino-dica">Se for formulário de uma ferramenta (RD Station e afins), escrevam o nome dela aqui e mandem o código junto com o briefing.</p>
+            <p class="bf-error" id="destino-erro"></p>
+          </div>
+          <fieldset class="bf-choices wide">
+            <legend>Texto da página</legend>
+            <label class="bf-choice"><input type="radio" name="texto" value="Vamos mandar pronto" checked /><span>Vamos mandar pronto</span></label>
+            <label class="bf-choice"><input type="radio" name="texto" value="Quero que a Holeshot escreva (+ R$ 300)" /><span>Escreve para nós<small>+ R$ 300</small></span></label>
+          </fieldset>
+          <div class="bf-field wide">
+            <label for="texto-link">Link do texto ou do material</label>
+            <input type="url" id="texto-link" name="textoLink" placeholder="https://docs.google.com/…" aria-describedby="texto-link-dica" />
+            <p class="bf-hint" id="texto-link-dica">Um Google Docs ou uma pasta com texto, fotos, depoimentos e prints de resultado.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="bf-group">
+        <legend>Marca e visual</legend>
+        <div class="bf-grid">
+          <div class="bf-field wide">
+            <label for="arquivos">Pasta com logo e fotos</label>
+            <input type="url" id="arquivos" name="arquivos" placeholder="https://drive.google.com/…" aria-describedby="arquivos-dica" />
+            <p class="bf-hint" id="arquivos-dica">Logo em PNG ou SVG e fotos reais do cliente. Compartilhem a pasta só com holeshot.lab@proton.me, sem deixar “qualquer pessoa com o link”.</p>
+          </div>
+          <div class="bf-field">
+            <label for="cores">Cores</label>
+            <input type="text" id="cores" name="cores" placeholder="Ex.: #0A3D62 e #F5B700, ou “as do Instagram”" />
+          </div>
+          <div class="bf-field">
+            <label for="fontes">Fontes</label>
+            <input type="text" id="fontes" name="fontes" placeholder="Se a marca tiver" />
+          </div>
+          <div class="bf-field wide">
+            <label for="referencias">Páginas de referência</label>
+            <textarea id="referencias" name="referencias" placeholder="Links de páginas que vocês ou o cliente gostam, e o que gostam em cada uma."></textarea>
+          </div>
+          <div class="bf-field wide">
+            <label for="evitar">O que evitar</label>
+            <textarea id="evitar" name="evitar" placeholder="Cores, palavras, promessas que o cliente não pode fazer, concorrentes que não quer parecer."></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="bf-group">
+        <legend>Rastreamento e publicação</legend>
+        <div class="bf-grid">
+          <div class="bf-field wide">
+            <label for="pixel">Pixel e tags</label>
+            <textarea id="pixel" name="pixel" placeholder="ID do Pixel da Meta, do GA4 ou do Tag Manager. Se for código, mandem junto com o briefing." aria-describedby="pixel-dica"></textarea>
+            <p class="bf-hint" id="pixel-dica">Eu confiro o disparo antes da entrega.</p>
+          </div>
+          <fieldset class="bf-choices wide">
+            <legend>Publicação</legend>
+            <label class="bf-choice"><input type="radio" name="publicacao" value="Vamos publicar com o guia" checked /><span>Nós publicamos com o guia</span></label>
+            <label class="bf-choice"><input type="radio" name="publicacao" value="Quero que a Holeshot publique e ligue o domínio (+ R$ 100)" /><span>Publica para nós<small>+ R$ 100</small></span></label>
+          </fieldset>
+          <div class="bf-field">
+            <label for="hospedagem">Onde vai ficar</label>
+            <input type="text" id="hospedagem" name="hospedagem" placeholder="Hostinger, subpasta do site, ainda não sei…" />
+          </div>
+          <div class="bf-field">
+            <label for="dominio">Domínio</label>
+            <input type="text" id="dominio" name="dominio" placeholder="ex.: cliente.com.br/implante" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="bf-group">
+        <legend>Prazo</legend>
+        <div class="bf-grid">
+          <div class="bf-field">
+            <label for="prazo">Precisa estar no ar até<span class="bf-req" aria-hidden="true">*</span></label>
+            <input type="date" id="prazo" name="prazo" required aria-describedby="prazo-dica" />
+            <p class="bf-hint" id="prazo-dica">O prazo conta a partir do Pix de entrada e do briefing completo.</p>
+            <p class="bf-error" id="prazo-erro"></p>
+          </div>
+          <div class="bf-field">
+            <label for="campanha">A campanha começa em</label>
+            <input type="date" id="campanha" name="campanha" />
+          </div>
+          <div class="bf-field wide">
+            <label for="obs">Mais alguma coisa</label>
+            <textarea id="obs" name="obs"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="bf-actions">
+        <button class="bf-btn bf-btn--main" type="submit">Montar o briefing</button>
+        <button class="bf-link" type="button" data-clear>Apagar tudo e recomeçar</button>
+        <p class="bf-saved" data-saved aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="bf-out" id="pronto" hidden aria-labelledby="pronto-t" tabindex="-1">
+      <h2 class="display" id="pronto-t">Pronto para mandar</h2>
+      <p>Mandem por e-mail para holeshot.lab@proton.me ou copiem e colem no WhatsApp. Se o e-mail abrir cortado, usem o “Copiar” e colem no corpo da mensagem.</p>
+      <label class="sr-only" for="saida">Texto do briefing</label>
+      <textarea id="saida" readonly></textarea>
+      <div class="bf-actions">
+        <a class="bf-btn bf-btn--main" data-mail href="mailto:holeshot.lab@proton.me">Abrir no e-mail</a>
+        <button class="bf-btn" type="button" data-copy>Copiar texto</button>
+        <p class="bf-status" data-status aria-live="polite"></p>
+      </div>
+    </section>
+
+    <p class="bf-back"><a class="hero__down" href="../">Voltar para a página de agências</a></p>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year>2026</span> Holeshot</p>
+    <a href="../">Para agências</a>
+  </footer>
+
+  <script src="../../menu.js?v=20261129h"></script>
+  <script src="briefing.js?v=20261201a"></script>
+</body>
+</html>

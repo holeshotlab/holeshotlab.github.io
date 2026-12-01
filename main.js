@@ -30,10 +30,6 @@
     .map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener">${l.label}</a></li>`)
     .join("");
 
-  const ready = PROJECTS.filter((p) => statusOf(p).ready).length;
-  const building = PROJECTS.length - ready;
-  $("[data-live-count]").textContent =
-    `${ready} ${ready === 1 ? "pronto" : "prontos"}, ${building} em construção`;
   const total = $("[data-total]");
   total.textContent = pad(PROJECTS.length);
 
@@ -68,20 +64,24 @@
     `<a class="${cls}" href="${p.url}"${linkAttrs(p.url)}>${text}${newTab(p.url)}</a>`;
 
   const featured = PROJECTS.filter((p) => p.featured && p.media);
+  const firstSentence = (t) => (t.match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
   $("[data-track]").innerHTML = featured
     .map((p, i) => {
       const m = p.media;
-      const img = `<img src="${m.src}" alt="${m.alt || ""}" />`;
+      const shape = m.shape || "landscape";
       const tags = p.stack.length
         ? `<ul class="tags" aria-label="Ferramentas">${p.stack.map((t) => `<li>${t}</li>`).join("")}</ul>`
         : "";
+      // --side: o cartão de um projeto passa pela esquerda, o do seguinte pela direita
       return `
-        <article class="slide">
-          <div class="slide__media slide__media--${m.shape || "landscape"}">${img}</div>
+        <article class="slide" style="--side:${i % 2 ? 1 : -1}">
+          <div class="slide__media slide__media--${shape}"><img src="${m.src}" alt="${m.alt || ""}" /></div>
+          <div class="slide__ghost slide__ghost--${shape}" aria-hidden="true"><img src="${m.src}" alt="" /></div>
           <div class="slide__text">
-            <h3 class="slide__title">${p.title}</h3>
+            <h3 class="slide__title">${p.title}<sup class="slide__n" aria-hidden="true">${pad(i + 1)}</sup></h3>
             <p class="slide__meta"><span>${p.kind}</span><span class="slide__status">${status(p)}</span></p>
             <p class="slide__summary">${p.summary}</p>
+            <p class="slide__lede">${firstSentence(p.summary)}</p>
             ${tags}
             ${p.url ? ext(p, "project__link", p.urlLabel || "Abrir projeto") : ""}
           </div>
@@ -92,7 +92,10 @@
   /* O índice completo mora em /projetos. Aqui fica só o botão, com a contagem. */
   $("[data-more-count]").textContent = pad(PROJECTS.length);
 
-  /* Vitrine presa na tela (só em telas largas e sem "reduzir movimento") */
+  /* Vitrine presa na tela (só em telas largas e sem "reduzir movimento").
+     Cada projeto ganha uma faixa de rolagem: o nome dele fica gigante no centro
+     e as imagens atravessam a tela de baixo para cima, em duas profundidades.
+     No celular os destaques continuam empilhados. */
   const showcase = $("[data-showcase]");
   const track = $("[data-track]");
   const slides = $$(".slide", track);
@@ -100,44 +103,45 @@
   const count = $("[data-count]");
   const pinQuery = matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  let pinned = false, dist = 0, scRaf = 0;
+  const SEG = 0.85;   // altura da faixa de cada projeto, em telas
+  let pinned = false, scRaf = 0;
 
   const updateShowcase = () => {
     scRaf = 0;
     const n = slides.length;
-    let p = 0;
+    let p = 0, active = 0;
     if (pinned) {
       const r = showcase.getBoundingClientRect();
       p = clamp(-r.top / (showcase.offsetHeight - innerHeight), 0, 1);
-      track.style.transform = `translate3d(${-p * dist}px, 0, 0)`;
-      slides.forEach((s, i) => s.style.setProperty("--d", clamp(p * (n - 1) - i, -1, 1).toFixed(3)));
+      const t = p * n;                       // 0 … n
+      active = Math.min(n - 1, Math.floor(t));
+      slides.forEach((s, i) => {
+        // k < 0: ainda vem · 0 a 1: é a vez dele · > 1: já passou
+        s.style.setProperty("--k", clamp(t - i, -1, 2).toFixed(3));
+        s.classList.toggle("is-active", i === active);
+      });
     }
     progress.style.transform = `scaleX(${n > 1 ? p : 1})`;
-    count.textContent = `${pad(Math.round(p * (n - 1)) + 1)} / ${pad(n)}`;
+    count.textContent = `${pad(active + 1)} / ${pad(n)}`;
   };
   const layoutShowcase = () => {
     pinned = pinQuery.matches && slides.length > 1;
     showcase.classList.toggle("is-pinned", pinned);
     if (pinned) {
-      const cw = document.documentElement.clientWidth;
-      document.documentElement.style.setProperty("--cw", `${cw}px`);
-      // distância = (n-1) passos de um slide para o outro
-      dist = (slides[1].offsetLeft - slides[0].offsetLeft) * (slides.length - 1);
-      showcase.style.height = `${dist + innerHeight}px`;
+      showcase.style.height = `${slides.length * innerHeight * SEG + innerHeight}px`;
     } else {
       showcase.style.height = "";
-      track.style.transform = "";
-      slides.forEach((s) => s.style.setProperty("--d", "0"));
+      slides.forEach((s) => { s.style.removeProperty("--k"); s.classList.remove("is-active"); });
     }
     updateShowcase();
   };
   addEventListener("scroll", () => { if (!scRaf) scRaf = requestAnimationFrame(updateShowcase); }, { passive: true });
   pinQuery.addEventListener("change", layoutShowcase);
-  // Tab num link de um slide fora da tela: rola a página até ele
+  // Tab no link de um projeto que não está na vez: rola até a faixa dele
   track.addEventListener("focusin", (e) => {
     if (!pinned) return;
     const i = slides.indexOf(e.target.closest(".slide"));
-    const top = showcase.offsetTop + (i / Math.max(1, slides.length - 1)) * (showcase.offsetHeight - innerHeight);
+    const top = showcase.offsetTop + ((i + 0.5) / slides.length) * (showcase.offsetHeight - innerHeight);
     scrollTo({ top, behavior: "instant" });
   });
 
@@ -190,6 +194,8 @@
   /* ---------- Peso das letras reage ao cursor ---------- */
   const chars = $$(".hero__title .char");
   let mx = -9999, my = -9999, rafHero = 0;
+  const trail = [];          // pontos novos do mouse sobre a capa, consumidos pela arte
+  let wakeArt = () => {};    // a arte acorda quando chega um ponto novo
   const paintHero = () => {
     rafHero = 0;
     for (const c of chars) {
@@ -203,6 +209,9 @@
     const hero = $(".hero");
     hero.addEventListener("pointermove", (e) => {
       mx = e.clientX; my = e.clientY;
+      trail.push({ x: mx, y: my });
+      if (trail.length > 48) trail.shift();
+      wakeArt();
       if (!rafHero) rafHero = requestAnimationFrame(paintHero);
     });
     hero.addEventListener("pointerleave", () => {
@@ -218,7 +227,7 @@
     "scroll",
     () => {
       const y = scrollY;
-      nav.classList.toggle("is-hidden", y > lastY && y > 120);
+      nav.classList.toggle("is-hidden", y > lastY && y > 120 && !nav.classList.contains("is-open"));
       nav.classList.toggle("is-scrolled", y > 8);
       lastY = y;
     },
@@ -230,84 +239,145 @@
     { rootMargin: "0px 0px -100% 0px" }
   ).observe($(".contact"));
 
-  /* ---------- Arte da capa: campo pontilhado em 1 bit ----------
-     Três manchas suaves derivam devagar; o cursor puxa uma quarta.
-     O resultado passa por um dither de Bayer 4x4: cada célula vira
-     pixel branco ou vazio, e só o miolo mais denso acende em vermelho. */
+  /* ---------- Arte da capa: o fundo é vazio; os pixels aparecem por onde o mouse passa ----------
+     A capa é dividida em células de 8 px, e cada uma guarda um "calor" de 0 a 1.
+     O mouse esquenta as células em volta dele e o calor esfria sozinho em cerca de 1 segundo.
+     Quente é vermelho, morno é branco, e um pontilhado (Bayer 4x4) decide quais células acendem.
+     Ao abrir a página, um rastro passa sozinho uma vez, para mostrar que a capa reage
+     (no celular, onde não há mouse, é o único movimento).
+     Relógio escondido: um único ponto vermelho fica parado na direção da hora de Brasília,
+     com o 12 no topo e girando no sentido horário. Nada na página explica isso, de propósito.
+     Para testar o ponto em outra hora: ?hora=15:30 */
   const art = $(".hero__art canvas");
   const actx = art.getContext("2d");
-  const CELL = 5;
+  const CELL = 8, RADIUS = 72, COOL = 0.93;
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-  let aw = 0, ah = 0, img = null, artVisible = true, artRaf = 0;
-  const RED = [230, 27, 0];
+  let aw = 0, ah = 0, dpr = 1, cols = 0, rows = 0, heat = null, artRaf = 0, artVisible = true, last = null;
+
+  // ângulo do ponteiro das horas: 0 no 12, sentido horário
+  const horaFmt = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "numeric", hourCycle: "h23", timeZone: PROFILE.timezone });
+  const horaPedida = (new URLSearchParams(location.search).get("hora") || "").match(/^(\d{1,2}):(\d{2})$/);
+  let hand = 0;
+  const updateHand = () => {
+    let h, m;
+    if (horaPedida) { h = +horaPedida[1]; m = +horaPedida[2]; }
+    else {
+      const parts = Object.fromEntries(horaFmt.formatToParts(new Date()).map((x) => [x.type, x.value]));
+      h = +parts.hour; m = +parts.minute;
+    }
+    hand = (((h % 12) + m / 60) / 12) * Math.PI * 2;
+  };
+  updateHand();
 
   const sizeArt = () => {
     const r = art.getBoundingClientRect();
-    aw = Math.max(1, Math.round(r.width / CELL));
-    ah = Math.max(1, Math.round(r.height / CELL));
-    art.width = aw; art.height = ah;
-    img = actx.createImageData(aw, ah);
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    aw = r.width; ah = r.height;
+    art.width = Math.max(1, Math.round(aw * dpr)); art.height = Math.max(1, Math.round(ah * dpr));
+    cols = Math.ceil(aw / CELL); rows = Math.ceil(ah / CELL);
+    heat = new Float32Array(cols * rows);
+    last = null;
   };
 
-  const drawArt = (t) => {
-    if (!img) return;
-    const d = img.data;
-    const s = t * 0.00012;
-    const blobs = [
-      [0.62 + 0.16 * Math.sin(s * 1.3), 0.42 + 0.18 * Math.cos(s * 0.9), 0.30],
-      [0.80 + 0.10 * Math.cos(s * 0.7), 0.70 + 0.12 * Math.sin(s * 1.1), 0.22],
-      [0.40 + 0.14 * Math.cos(s * 1.7), 0.28 + 0.10 * Math.sin(s * 1.4), 0.16],
-    ];
-    const r = art.getBoundingClientRect();
-    if (mx > -9000) blobs.push([(mx - r.left) / r.width, (my - r.top) / r.height, 0.12]);
-    const aspect = aw / ah;
-    for (let y = 0; y < ah; y++) {
-      const v0 = y / ah;
-      for (let x = 0; x < aw; x++) {
-        const u = x / aw;
-        let f = 0;
-        for (const [bx, by, br] of blobs) {
-          const dx = (u - bx) * aspect, dy = v0 - by;
-          f += Math.exp(-(dx * dx + dy * dy) / (br * br));
-        }
-        // ondulação fina para a borda não ficar lisa demais
-        f += 0.08 * Math.sin(u * 38 + s * 6) * Math.sin(v0 * 31 - s * 4);
-        const i = (y * aw + x) * 4;
-        const th = BAYER[(x & 3) + ((y & 3) << 2)];
-        if (f > 1.15 && ((x + y) & 1) === 0) {
-          d[i] = RED[0]; d[i + 1] = RED[1]; d[i + 2] = RED[2]; d[i + 3] = 255;
-        } else if (Math.min(f, 1) > th) {
-          d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = 255;
-        } else {
-          d[i + 3] = 0;
-        }
+  // esquenta as células num círculo em volta de (x, y), em pixels da capa
+  const stamp = (x, y) => {
+    const c0 = Math.max(0, Math.floor((x - RADIUS) / CELL)), c1 = Math.min(cols - 1, Math.ceil((x + RADIUS) / CELL));
+    const r0 = Math.max(0, Math.floor((y - RADIUS) / CELL)), r1 = Math.min(rows - 1, Math.ceil((y + RADIUS) / CELL));
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        const d = Math.hypot((c + 0.5) * CELL - x, (r + 0.5) * CELL - y) / RADIUS;
+        if (d >= 1) continue;
+        const i = r * cols + c, v = 1 - d * d;
+        if (v > heat[i]) heat[i] = v;
       }
     }
-    actx.putImageData(img, 0, 0);
+  };
+  // os pontos novos viram carimbos, com pontos intermediários para o rastro não sair falhado
+  const feed = () => {
+    if (!trail.length || !heat) return;
+    const r = art.getBoundingClientRect();
+    for (const p of trail) {
+      const x = p.x - r.left, y = p.y - r.top;
+      if (last) {
+        const n = Math.ceil(Math.hypot(x - last[0], y - last[1]) / (RADIUS * 0.4));
+        for (let k = 1; k < n; k++) stamp(last[0] + ((x - last[0]) * k) / n, last[1] + ((y - last[1]) * k) / n);
+      }
+      stamp(x, y);
+      last = [x, y];
+    }
+    trail.length = 0;
   };
 
-  const loopArt = (t) => {
-    artRaf = 0;
-    drawArt(t);
-    if (!reduceMotion && artVisible) artRaf = requestAnimationFrame(loopArt);
+  // desenha um quadro; devolve true enquanto ainda houver calor para esfriar
+  const drawArt = () => {
+    if (!heat) return false;
+    actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    actx.clearRect(0, 0, aw, ah);
+    let alive = false;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c, v = heat[i];
+        if (v < 0.02) { heat[i] = 0; continue; }
+        alive = true;
+        if (v > BAYER[(c & 3) + ((r & 3) << 2)]) {
+          actx.fillStyle = v > 0.62 ? "#e61b00" : `rgba(255,255,255,${Math.min(1, 0.35 + v).toFixed(2)})`;
+          actx.fillRect(c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2);
+        }
+        heat[i] = v * COOL;
+      }
+    }
+    // o ponto do relógio, em volta do centro do lado direito (no celular, do centro)
+    const R = Math.min(aw, ah) * 0.3;
+    const cx = aw > 900 ? aw * 0.7 : aw * 0.5, cy = ah * 0.45;
+    actx.fillStyle = "#e61b00";
+    actx.fillRect(Math.round(cx + Math.sin(hand) * R) - 4, Math.round(cy - Math.cos(hand) * R) - 4, 8, 8);
+    return alive;
   };
+
+  const loopArt = () => {
+    artRaf = 0;
+    feed();
+    const alive = drawArt();
+    if ((alive || trail.length) && artVisible) artRaf = requestAnimationFrame(loopArt);
+  };
+  wakeArt = () => { if (!artRaf && artVisible) artRaf = requestAnimationFrame(loopArt); };
   new IntersectionObserver(([e]) => {
     artVisible = e.isIntersecting;
-    if (artVisible && !artRaf) artRaf = requestAnimationFrame(loopArt);
+    if (artVisible) wakeArt();
   }).observe($(".hero"));
+  setInterval(() => { updateHand(); if (!artRaf) drawArt(); }, 20_000);
+
+  // o rastro que passa sozinho ao abrir: uma curva da esquerda de baixo para a direita de cima
+  const introTrail = () => {
+    if (reduceMotion) return;
+    const r = art.getBoundingClientRect(), t0 = performance.now(), dur = 1300;
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 2);
+      trail.push({
+        x: r.left + r.width * (0.3 + 0.62 * e),
+        y: r.top + r.height * (0.72 - 0.42 * e + 0.1 * Math.sin(e * Math.PI * 3)),
+      });
+      wakeArt();
+      if (k < 1) requestAnimationFrame(tick);
+      else last = null;   // o mouse começa um rastro novo, sem ligar ao da abertura
+    };
+    requestAnimationFrame(tick);
+  };
 
   /* ---------- Entrada ---------- */
   const start = () => {
     fitAll();
     layoutShowcase();
     sizeArt();
-    drawArt(0);
+    drawArt();
     requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
+    setTimeout(introTrail, 900);   // depois que o nome termina de subir
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
   let rt;
   addEventListener("resize", () => {
     clearTimeout(rt);
-    rt = setTimeout(() => { fitAll(); layoutShowcase(); sizeArt(); drawArt(performance.now()); }, 80);
+    rt = setTimeout(() => { fitAll(); layoutShowcase(); sizeArt(); drawArt(); }, 80);
   });
 })();
