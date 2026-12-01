@@ -2,6 +2,8 @@
    SEUS DADOS
    Edite aqui. Para adicionar um projeto novo, copie um bloco { ... } da
    lista PROJECTS e cole no topo. O site se monta sozinho.
+   Depois de editar, rode  node ferramentas/html-estatico.mjs  para gravar a lista
+   também no HTML (é o que buscadores e prévias de link leem).
    status: "no-ar" (público) | "pronto" (finalizado, uso próprio) | "construcao"
    media (opcional): imagem em assets/, shape "portrait" (print de celular) ou "landscape"
    featured: true  -> entra na vitrine do topo (precisa de media). Ideal: 3 a 5 projetos.

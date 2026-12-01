@@ -14,6 +14,8 @@
   <meta property="og:locale" content="pt_BR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#000000" />
+  <!-- Segurança: a página não manda dados para servidor nenhum (sem fetch, sem envio de formulário, sem script de fora). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
@@ -60,6 +62,15 @@
     .ag-card__link { align-self: start; font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
     .ag-card__link:hover { color: var(--red); }
     .ag-card__note { color: var(--grey); font-size: 15px; }
+    /* o projeto de destaque ocupa a linha inteira: imagem grande e texto ao lado */
+    .ag-card--feature {
+      grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(24px, 3vw, 48px); align-items: center;
+    }
+    .ag-card__body { display: flex; flex-direction: column; gap: 14px; }
+    .ag-card--feature h3 { font-size: clamp(44px, 5vw, 80px); }
+    .ag-card__tag { color: var(--red); font-weight: 600; font-size: 14px; font-variation-settings: "wdth" 118; }
+    @media (max-width: 900px) { .ag-card--feature { grid-template-columns: 1fr; } }
 
     /* pacotes */
     .ag-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--white); }
@@ -138,6 +149,42 @@
     .ag-who a:hover { color: var(--red); }
     .contact__note { color: #4d4d4d; max-width: 40ch; }
     .ag-inline { color: var(--white); border-bottom: 1px solid currentColor; }
+
+    /* teste grátis: limite e formulário curto */
+    .ag-limit { color: var(--white); font-weight: 600; }
+    .ag-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
+    .ag-field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+    .ag-field--wide { grid-column: 1 / -1; }
+    .ag-field label { font-weight: 600; font-size: 15px; font-variation-settings: "wdth" 110; }
+    .ag-opt { color: var(--grey); font-weight: 400; }
+    .ag-field input {
+      width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 0;
+      background: #0d0d0d; color: var(--white); border: 1px solid #3a3a3a; font: inherit; font-size: 17px;
+    }
+    .ag-field input::placeholder { color: #6b6b6b; }
+    .ag-field input:hover { border-color: #5a5a5a; }
+    .ag-field input:focus-visible { outline: 2px solid var(--white); outline-offset: 0; border-color: var(--white); }
+    .ag-field input[aria-invalid="true"] { border-color: var(--red); }
+    .ag-error { color: #ff6a52; font-size: 15px; }
+    .ag-error:empty { display: none; }
+    .ag-form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .ag-form__note { color: var(--grey); font-size: 15px; max-width: 34ch; }
+
+    /* barra fixa */
+    .ag-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 12px var(--pad); background: var(--black); border-top: 1px solid var(--line);
+      transform: translateY(100%); visibility: hidden;
+      transition: transform .3s var(--ease-out), visibility 0s .3s;
+    }
+    .ag-bar.is-on { transform: none; visibility: visible; transition: transform .3s var(--ease-out), visibility 0s; }
+    .ag-bar__text { color: var(--grey); }
+    .ag-bar__text b { color: var(--white); font-weight: 600; }
+    .ag-bar__ctas { display: flex; gap: 10px; }
+    .ag-bar .ag-cta { padding: 12px 18px; }
+    .footer { padding-bottom: calc(var(--pad) + 76px); }
+    @media (prefers-reduced-motion: reduce) { .ag-bar, .ag-bar.is-on { transition: none; } }
     .ag-inline:hover { color: var(--red); }
 
     @media (max-width: 900px) {
@@ -147,13 +194,18 @@
       .ag-steps { grid-template-columns: 1fr; }
       .ag-steps li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
       .ag-head { flex-direction: column; gap: 10px; }
+      .ag-offer { grid-template-columns: minmax(0, 1fr); }
       .ag-offer h2, .ag-offer__body { grid-column: 1 / -1; }
+      .ag-bar__text { display: none; }
+      .ag-bar__ctas { flex: 1; }
+      .ag-bar__ctas .ag-cta--main { flex: 1; justify-content: center; }
       .ag-head p { text-align: left; }
     }
     @media (max-width: 560px) {
       .ag-hero__foot { grid-template-columns: 1fr; }
       .ag-cta { justify-self: start; }
       .ag-std li { grid-template-columns: 1fr; gap: 4px; }
+      .ag-form { grid-template-columns: 1fr; }
       .nav__long { display: none; } /* cabem três links na barra do celular */
     }
   </style>
@@ -194,7 +246,32 @@
         <h2 class="display" id="teste-t">Teste antes de pagar</h2>
         <div class="ag-offer__body">
           <p>Mande o link de uma página de um cliente seu. Eu refaço o topo dela e te mando a imagem, <span class="hl">de graça</span> e sem compromisso. Assim você vê o padrão antes de fechar qualquer coisa.</p>
-          <a class="ag-cta ag-cta--main" href="mailto:holeshot.lab@proton.me?subject=Topo%20gr%C3%A1tis%20de%20uma%20p%C3%A1gina&amp;body=Link%20da%20p%C3%A1gina%20do%20cliente%3A%20%0AAg%C3%AAncia%3A%20%0A">Mandar o link por e-mail</a>
+          <p class="ag-limit">São 3 testes por semana, por ordem de chegada. Respondo em até um dia útil dizendo quando o seu fica pronto.</p>
+          <form class="ag-form" id="teste-form" novalidate>
+            <div class="ag-field ag-field--wide">
+              <label for="t-pagina">Link da página do cliente</label>
+              <input type="url" id="t-pagina" name="pagina" required placeholder="https://" inputmode="url" />
+              <p class="ag-error" id="t-pagina-erro"></p>
+            </div>
+            <div class="ag-field">
+              <label for="t-agencia">Agência</label>
+              <input type="text" id="t-agencia" name="agencia" required autocomplete="organization" />
+              <p class="ag-error" id="t-agencia-erro"></p>
+            </div>
+            <div class="ag-field">
+              <label for="t-contato">Onde eu respondo</label>
+              <input type="text" id="t-contato" name="contato" required placeholder="WhatsApp ou e-mail" />
+              <p class="ag-error" id="t-contato-erro"></p>
+            </div>
+            <div class="ag-field ag-field--wide">
+              <label for="t-nicho">Nicho do cliente <span class="ag-opt">(opcional)</span></label>
+              <input type="text" id="t-nicho" name="nicho" placeholder="Ex.: clínica, curso, imobiliária" />
+            </div>
+            <div class="ag-field--wide ag-form__foot">
+              <button class="ag-cta ag-cta--main" type="submit">Pedir o topo grátis</button>
+              <p class="ag-form__note" data-teste-status aria-live="polite">Abre o seu e-mail com o pedido pronto. Nada fica salvo nesta página.</p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -205,6 +282,17 @@
         <p>Demonstrações com marcas fictícias e páginas dos produtos da própria Holeshot.</p>
       </div>
       <div class="ag-work">
+        <article class="ag-card ag-card--feature">
+          <div class="ag-card__media"><img src="img/telhado-solar.webp" alt="Simulador do Telhado Solar: campo com a conta de luz de R$ 450, mapa do Brasil por estado e o resultado de R$ 351 de economia por mês, com 6 placas, investimento estimado e retorno em 2,4 a 3 anos, e o botão verde para pedir orçamento no WhatsApp." loading="lazy" /></div>
+          <div class="ag-card__body">
+            <p class="ag-card__tag">Destaque</p>
+            <h3 class="display">Telhado Solar</h3>
+            <p class="ag-card__kind">Demonstração para energia solar</p>
+            <p>Simulador de economia: a pessoa digita a conta de luz e vê na hora quanto economiza, quantas placas precisa e em quanto tempo o sistema se paga, já com a regra nova do Fio B. O botão leva esses números prontos para o WhatsApp da instaladora. A marca é fictícia.</p>
+            <p class="ag-card__score"><b>99</b> no celular e <b>100</b> no computador em Desempenho no PageSpeed</p>
+            <a class="ag-card__link" href="https://telhado-solar.holeshot-lab.workers.dev/" target="_blank" rel="noopener">Testar o simulador<span class="sr-only"> (abre em nova aba)</span></a>
+          </div>
+        </article>
         <article class="ag-card">
           <div class="ag-card__media"><img src="img/arcada.webp" alt="Topo da landing page da Arcada Odontologia: título sobre implante dentário, botão para agendar pelo WhatsApp e a foto de uma paciente sorrindo." loading="lazy" /></div>
           <h3 class="display">Arcada Odontologia</h3>
@@ -238,7 +326,7 @@
       </div>
       <div class="ag-next">
         <p>Quer ver esse padrão numa página de um cliente seu?</p>
-        <a class="ag-cta ag-cta--main" href="mailto:holeshot.lab@proton.me?subject=Topo%20gr%C3%A1tis%20de%20uma%20p%C3%A1gina&amp;body=Link%20da%20p%C3%A1gina%20do%20cliente%3A%20%0AAg%C3%AAncia%3A%20%0A">Pedir o topo grátis</a>
+        <a class="ag-cta ag-cta--main" href="#teste">Pedir o topo grátis</a>
       </div>
     </section>
 
@@ -345,7 +433,11 @@
         </details>
         <details>
           <summary>E o texto da página?</summary>
-          <p>Vocês mandam o texto pronto. Se quiserem que eu escreva, são R$ 300 a mais.</p>
+          <p>Vocês mandam o texto pronto. Se quiserem que eu escreva, são R$ 300 a mais: eu organizo a mensagem, defino a ordem das seções e escrevo títulos, provas, oferta e chamadas a partir do briefing.</p>
+        </details>
+        <details>
+          <summary>Vocês garantem resultado?</summary>
+          <p>Eu garanto a página: rápida, testada no celular, com pixel, botões e formulários conferidos antes da entrega. Campanha, verba, atendimento dos contatos e CRM ficam com vocês, então eu não prometo vendas nem custo por lead.</p>
         </details>
       </div>
       <p class="ag-who">Quem faz: <a href="../" target="_blank" rel="noopener">Holeshot<span class="sr-only"> (abre em nova aba)</span></a>, estúdio de produtos digitais. As mesmas mãos do Recorte, do Contado e dos dossiês.</p>
@@ -361,6 +453,14 @@
     </section>
   </main>
 
+  <div class="ag-bar" inert>
+    <p class="ag-bar__text">Landing page com a marca de vocês, <b>a partir de R$ 700</b></p>
+    <div class="ag-bar__ctas">
+      <a class="ag-cta ag-cta--main" href="#teste">Testar de graça</a>
+      <a class="ag-cta ag-bar__second" href="#pacotes">Ver pacotes</a>
+    </div>
+  </div>
+
   <footer class="footer">
     <p>© <span data-year>2026</span> Holeshot</p>
     <a href="../">Voltar ao portfólio</a>
@@ -368,21 +468,6 @@
 
   <script src="../menu.js?v=20261129h"></script>
   <script src="../fx.js?v=20261129h"></script>
-  <script>
-    // títulos que ocupam a largura toda, como no portfólio
-    (() => {
-      document.querySelector("[data-year]").textContent = new Date().getFullYear();
-      const fits = [...document.querySelectorAll(".fit")];
-      const fit = () => fits.forEach((el) => {
-        const box = el.parentElement, cs = getComputedStyle(box);
-        const w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        el.style.fontSize = "100px";
-        el.style.fontSize = (100 * w / el.scrollWidth) + "px";
-      });
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
-      addEventListener("resize", fit);
-      fit();
-    })();
-  </script>
+  <script src="agencias.js?v=20261201b"></script>
 </body>
 </html>
