@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Telhado Solar: estudo de caso | Holeshot</title>
+  <meta name="description" content="Estudo de caso: landing page com simulador de economia para uma instaladora de energia solar. Direção visual, estrutura da página e decisões de conversão." />
+  <link rel="canonical" href="https://holeshotlab.github.io/projetos/telhado-solar/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://holeshotlab.github.io/projetos/telhado-solar/" />
+  <meta property="og:title" content="Telhado Solar: estudo de caso | Holeshot" />
+  <meta property="og:description" content="Landing page com simulador de economia para energia solar: o processo e as decisões, da primeira versão à final." />
+  <meta property="og:image" content="https://holeshotlab.github.io/projetos/telhado-solar/img/04-final.webp" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css?v=20261129h" />
+  <style>
+    .case { padding: calc(64px + clamp(40px, 6vw, 88px)) var(--pad) 0; }
+    .case__kicker { color: var(--grey); margin-bottom: 18px; }
+    .case__title { font-size: clamp(72px, 16vw, 260px); padding-bottom: .04em; }
+    .case__title span { color: var(--red); }
+    .case__lead {
+      max-width: 34ch; margin-top: clamp(20px, 3vw, 40px);
+      font-size: clamp(20px, 2.1vw, 30px); line-height: 1.3;
+    }
+
+    .facts {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line);
+    }
+    .facts > div { padding: 18px 20px 12px 0; }
+    .facts > div + div { border-left: 1px solid var(--line); padding-left: 20px; }
+    .facts dt { color: var(--grey); margin-bottom: 8px; }
+    .facts dd { margin: 0; font-size: 16px; line-height: 1.45; }
+    .facts a { text-decoration: underline; text-underline-offset: 3px; }
+    .facts a:hover { color: var(--red); }
+
+    .shot { margin: clamp(48px, 6vw, 96px) 0 0; }
+    .shot img {
+      display: block; width: 100%; height: auto;
+      border: 1px solid var(--line); background: #111;
+    }
+    .shot figcaption { color: var(--grey); font-size: 15px; margin-top: 12px; max-width: 70ch; }
+    .shot--pair { display: grid; grid-template-columns: 2.2fr 1fr; gap: var(--pad); align-items: start; }
+
+    .block {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--pad);
+      padding: clamp(56px, 7vw, 112px) 0 0;
+    }
+    .block__title { font-size: clamp(40px, 5vw, 84px); }
+    .block__body { max-width: 62ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; }
+    .block__body p + p, .block__body p + ul, .block__body ul + p { margin-top: 1em; }
+    .block__body ul { display: grid; gap: 12px; }
+    .block__body li { padding-left: 22px; position: relative; }
+    .block__body li::before {
+      content: ""; position: absolute; left: 0; top: .65em;
+      width: 8px; height: 8px; background: var(--red);
+    }
+    .block__body strong { font-weight: 700; }
+    .note { color: var(--grey); font-size: 15px; }
+
+
+    .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pad); margin-top: clamp(32px, 4vw, 56px); }
+    .timeline figure { margin: 0; }
+    .timeline img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .timeline figcaption { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--grey); }
+    .timeline b {
+      display: block; color: var(--white); font-weight: 600; margin-bottom: 4px;
+      font-variation-settings: "wdth" 118; font-size: 13px;
+    }
+
+    .marked { display: flex; gap: var(--pad); align-items: center; flex-wrap: wrap; }
+    .marked img { width: min(398px, 100%); height: auto; border: 1px solid var(--line); }
+    .marked p { flex: 1 1 260px; color: var(--grey); font-size: 15px; }
+
+    .case__end {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      padding: clamp(64px, 8vw, 128px) 0 clamp(40px, 5vw, 72px);
+    }
+
+    @media (max-width: 900px) {
+      .facts { grid-template-columns: 1fr 1fr; }
+      .facts > div:nth-child(3) { border-left: 0; padding-left: 0; }
+      .block { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; }
+      .shot--pair { grid-template-columns: 1fr; }
+      .shot--pair figure:last-child { max-width: 320px; }
+    }
+    @media (max-width: 560px) {
+      .facts { grid-template-columns: 1fr; }
+      .facts > div + div { border-left: 0; padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav is-scrolled">
+    <a class="nav__name" href="../../">Holeshot</a>
+    <nav class="nav__links" id="nav-links" aria-label="Seções">
+      <a href="../../#projetos">Destaques</a>
+      <a href="../">Projetos</a>
+      <a class="nav__long" href="../../#sobre">Sobre</a>
+      <a href="../../#contato">Contato</a>
+    </nav>
+    <p class="nav__clock">Estudo de caso</p>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  </header>
+
+  <main class="case" id="conteudo">
+    <p class="label case__kicker">Estudo de caso · Projeto de portfólio · Marca fictícia</p>
+    <h1 class="display case__title">Telhado<br />Solar<span>.</span></h1>
+    <p class="case__lead">Landing page com simulador de economia para uma instaladora de energia solar.</p>
+
+    <dl class="facts label">
+      <div><dt>Meu papel</dt><dd>Direção visual, estrutura da página, escolha de referências, revisão do cálculo e do texto</dd></div>
+      <div><dt>Ferramentas</dt><dd>Claude Code e ChatGPT. HTML, CSS e JavaScript, publicado na Cloudflare</dd></div>
+      <div><dt>Prazo</dt><dd>6 dias, de 1 a 6 de dezembro de 2026</dd></div>
+      <div><dt>Página</dt><dd><a href="https://telhado-solar.holeshot-lab.workers.dev/" target="_blank" rel="noopener">telhado-solar.holeshot-lab.workers.dev<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+    </dl>
+
+    <div class="shot shot--pair">
+      <figure>
+        <img src="img/04-final.webp" width="1440" height="900" alt="Versão final no computador: foto de um bairro com placas solares ao fundo, o título 'Sua conta de luz pode trabalhar a seu favor' à esquerda e, à direita, o cartão com R$ 351 por mês de economia e o botão âmbar de pedir orçamento no WhatsApp." fetchpriority="high" />
+        <figcaption>Versão final no computador: o topo inteiro cabe na primeira tela.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/04-final-celular.webp" width="780" height="1688" alt="Versão final no celular: título, campo da conta de luz, estado e tipo de imóvel e o resultado de R$ 351 com o botão do WhatsApp." loading="lazy" />
+        <figcaption>No celular, o botão do WhatsApp aparece sem rolar.</figcaption>
+      </figure>
+    </div>
+
+    <section class="block" aria-labelledby="desafio">
+      <h2 class="display block__title" id="desafio">O desafio</h2>
+      <div class="block__body">
+        <p>Eu já tinha três demonstrações de landing page, e todas pareciam o que uma agência já entrega. Faltava um projeto que fizesse o dono da agência pensar: "isso eu não monto no Elementor, e cobro caro do cliente".</p>
+        <p>A resposta foi um simulador. A pessoa digita a conta de luz e vê na hora quanto economiza, quantas placas precisa e em quanto tempo o sistema se paga. O botão do WhatsApp já leva esses números na mensagem, então a instaladora recebe um contato qualificado em vez de um "quanto custa?".</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="publico">
+      <h2 class="display block__title" id="publico">Para quem</h2>
+      <div class="block__body">
+        <p>A página atende três pessoas diferentes:</p>
+        <ul>
+          <li><strong>a agência</strong>, que compra a página;</li>
+          <li><strong>a instaladora</strong>, que recebe os contatos;</li>
+          <li><strong>o morador</strong>, que usa o simulador.</li>
+        </ul>
+        <p>A ideia inicial era fazer a página chamar atenção e converter para a instaladora. No refinamento, as decisões de tela passaram a partir do morador, porque é ele quem gera o contato: o topo é para quem quer só olhar, clicar e chamar no WhatsApp. Quanto mais rápido ele chega ao WhatsApp, melhor.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="processo">
+      <h2 class="display block__title" id="processo">Processo</h2>
+      <div class="block__body">
+        <p>De 1 a 6 de dezembro, a página passou por quatro fases. Cada uma mudou a direção, não só os detalhes.</p>
+      </div>
+    </section>
+    <div class="timeline">
+      <figure>
+        <img src="img/01-primeira-versao.webp" width="1200" height="750" alt="Primeira versão: fundo azul de estúdio, faixa amarela no topo, números enormes em amarelo e um mapa do Brasil em blocos." loading="lazy" />
+        <figcaption><b>01/12 · Primeira versão</b>Conceito de telejornal: azul de estúdio, amarelo-sol, números enormes e mapa do Brasil em blocos.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/02-versao-verde.webp" width="1200" height="750" alt="Versão verde: fundo verde-escuro, título condensado muito pesado em branco e verde-limão e o cartão de resultado claro à direita." loading="lazy" />
+        <figcaption><b>02/12 · Mudança de direção</b>Achei a primeira versão fraca e mudei a direção: verde-escuro com verde-limão, título condensado pesado e o cartão de resultado como peça principal. Essa versão virou a base.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/03-revisao.webp" width="1200" height="750" alt="Versão de refinamento: foto de bairro ao fundo, paleta grafite e âmbar, título grande que empurra o formulário para baixo da primeira tela." loading="lazy" />
+        <figcaption><b>04 e 05/12 · Refinamento</b>Referências, paleta nova e simulador revisado. Aqui o título ainda empurrava o formulário para fora da primeira tela.</figcaption>
+      </figure>
+    </div>
+
+    <section class="block" aria-labelledby="estrutura">
+      <h2 class="display block__title" id="estrutura">Decisões de estrutura</h2>
+      <div class="block__body">
+        <ul>
+          <li><strong>Simulador no topo, com pouco texto.</strong> É a coisa mais importante da página, então vem antes de qualquer explicação.</li>
+          <li><strong>Botão do WhatsApp inteiro na primeira tela</strong>, até num celular pequeno (360 × 740 px).</li>
+          <li><strong>Informação pesada mais para baixo.</strong> Premissas, regra do Fio B e perguntas frequentes ficam para quem quer conferir.</li>
+          <li><strong>Topo inteiro na primeira tela do computador.</strong></li>
+          <li><strong>Fechamento de borda a borda</strong> depois das perguntas frequentes, com um último convite para a visita técnica.</li>
+        </ul>
+        <div class="marked" style="margin-top: 32px;">
+          <img src="img/anotacao-torto.webp" width="398" height="202" alt="Print da versão verde com os campos de estado e tipo de imóvel circulados em vermelho e a palavra 'torto' escrita à mão." loading="lazy" />
+          <p>Um dos prints que usei para apontar problemas durante o refinamento: os campos de estado e imóvel estavam desalinhados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="cortes">
+      <h2 class="display block__title" id="cortes">O que eu cortei</h2>
+      <div class="block__body">
+        <ul>
+          <li><strong>O mapa do Brasil</strong>, que criava uma área sem função no meio da página.</li>
+          <li><strong>Uma faixa de dados dentro do topo</strong>, que não se encaixava no design.</li>
+          <li><strong>O efeito de a página "cobrir" o topo ao rolar</strong>, que parecia fora de lugar. Mantê-lo seria forçar um elemento num espaço que não era dele.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="visual">
+      <h2 class="display block__title" id="visual">Visual</h2>
+      <div class="block__body">
+        <p>Usei duas páginas reais como inspiração: a <strong>Halden Roofing Co.</strong>, para o topo com foto, poucos botões e formas arredondadas, e a <strong>Sunvane</strong>, para os cartões com imagem.</p>
+        <p>Primeiro testei um azul mais empresarial. Depois concluí que a paleta precisava fazer sentido para o público da página. Testei variantes em verde, marinho e âmbar: as duas primeiras eram bonitas, mas não passavam a percepção que eu buscava. Fiquei com a âmbar, sobre papel quente e grafite azulado.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="numeros">
+      <h2 class="display block__title" id="numeros">Cuidado com os números</h2>
+      <div class="block__body">
+        <p>Um simulador que promete demais vira problema para a instaladora. O cálculo usa premissas médias de mercado, com as fontes citadas na própria página. Meu trabalho foi <strong>conferir as fórmulas, limitar o escopo (residencial, Campinas, CPFL) e decidir o que a página pode afirmar</strong>:</p>
+        <ul>
+          <li>o campo aceita até R$ 1.500 por mês, que é o limite desta demonstração;</li>
+          <li>toda estimativa vem com o aviso "Ilustrativo: sem reajustes, manutenção ou troca de inversor";</li>
+          <li>a página explica de onde sai cada número.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="acabamento">
+      <h2 class="display block__title" id="acabamento">Acabamento</h2>
+      <div class="block__body">
+        <p>Antes de publicar, fiz uma auditoria visual da página, que encontrou 11 problemas. Alguns que corrigi:</p>
+        <ul>
+          <li>a etiqueta branca sobre a foto tinha contraste de cerca de 2:1 e virou uma legenda legível, de cerca de 5:1;</li>
+          <li>"/mês" ao lado do valor da economia, que antes ficava ambíguo;</li>
+          <li>mais respiro entre os números;</li>
+          <li>topo inteiro na primeira tela do computador, foto parada e rolagem suave.</li>
+        </ul>
+        <p class="note">Compare a versão de refinamento, acima, com a final, no topo desta página.</p>
+      </div>
+    </section>
+
+    <div class="case__end">
+      <a class="project__link" href="https://telhado-solar.holeshot-lab.workers.dev/" target="_blank" rel="noopener">Testar o simulador<span class="sr-only"> (abre em nova aba)</span></a>
+      <a class="hero__down" href="../">Ver todos os projetos</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Holeshot</p>
+    <a href="../../#contato">Contato</a>
+  </footer>
+
+  <script src="../../menu.js?v=20261129h"></script>
+</body>
+</html>

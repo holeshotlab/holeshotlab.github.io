@@ -22,13 +22,30 @@ const PROFILE = {
   location: "Brasil",
   timezone: "America/Sao_Paulo",
   links: [
-    { label: "Instagram", url: "#" },
     { label: "GitHub", url: "https://github.com/holeshotlab" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/joao-lucas-mello/" },
   ],
 };
 
 const PROJECTS = [
+  {
+    title: "Telhado Solar",
+    category: "Sites",
+    featured: true,
+    kind: "Estudo de caso: landing page com simulador",
+    year: 2026,
+    status: "no-ar",
+    summary:
+      "Landing page para uma instaladora de energia solar, com marca fictícia. A pessoa digita a conta de luz e vê na hora a economia, quantas placas precisa e em quanto tempo o sistema se paga. O botão do WhatsApp já leva esses números, e a instaladora recebe um contato qualificado em vez de um “quanto custa?”.",
+    stack: ["Direção visual", "Simulador", "HTML, CSS e JavaScript", "Cloudflare"],
+    url: "projetos/telhado-solar/",
+    urlLabel: "Ler o estudo de caso",
+    media: {
+      src: "projetos/telhado-solar/img/04-final.webp",
+      alt: "Versão final da Telhado Solar no computador: foto de um bairro com placas solares, o título “Sua conta de luz pode trabalhar a seu favor” e o cartão com R$ 351 por mês de economia e o botão de pedir orçamento no WhatsApp.",
+      shape: "landscape",
+    },
+  },
   {
     title: "Dossiês",
     category: "Publicação",
@@ -125,7 +142,7 @@ const PROJECTS = [
 ];
 
 /* Ordem dos grupos no índice. Categoria nova? Acrescente aqui. */
-const CATEGORIES = ["Publicação", "Apps", "Conteúdo", "Marcas e produtos", "Ferramentas"];
+const CATEGORIES = ["Sites", "Publicação", "Apps", "Conteúdo", "Marcas e produtos", "Ferramentas"];
 
 /* As etapas de um projeto, na ordem em que acontecem. Aparecem na seção Sobre. */
 const CAPABILITIES = [
