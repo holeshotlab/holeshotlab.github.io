@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Tectoy e o Master System no Brasil: como a Sega venceu a Nintendo | Dossiê Holeshot</title>
-<meta name="description" content="Como uma fabricante brasileira de brinquedos fez a Sega vencer a Nintendo no Brasil e manteve o Master System nas lojas por mais de 25 anos. Dossiê da Holeshot com o vídeo do Bit Perdido." />
+<meta name="description" content="Como uma fabricante brasileira de brinquedos fez a Sega vencer a Nintendo no Brasil e manteve o Master System nas lojas por mais de 25 anos. Dossiê da Holeshot." />
 <link rel="canonical" href="https://holeshotlab.github.io/dossies/tectoy/" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://holeshotlab.github.io/dossies/tectoy/" />
@@ -128,24 +128,6 @@
   .versus b { display: block; margin: 6px 0; font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; font-size: clamp(36px, 4vw, 64px); line-height: .9; }
   .versus div + div b { color: var(--red); }
 
-  /* vídeo */
-  .video { grid-column: 1 / -1; margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; }
-  .video__player { grid-column: 1 / 9; position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #111; }
-  .video__player button { all: unset; position: absolute; inset: 0; cursor: pointer; }
-  .video__player img { width: 100%; height: 100%; object-fit: cover; }
-  .video__play {
-    position: absolute; left: 20px; bottom: 20px;
-    display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px;
-    background: var(--red-deep); color: #fff; font-weight: 600; font-variation-settings: "wdth" 118;
-    transition: transform 200ms var(--ease-out);
-  }
-  .video__player button:hover .video__play { transform: translateY(-2px); }
-  .video__player button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-  .video__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video__text { grid-column: 9 / -1; display: grid; gap: 10px; }
-  .video__text p { margin: 0; }
-  .video__text .title { font-size: clamp(22px, 2vw, 30px); line-height: 1.2; font-weight: 600; }
-
   /* abrasileirar: o nome de fora riscado, o nome daqui no lugar */
   .swaps { grid-column: 1 / -1; list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border-bottom: 1px solid var(--line); }
   .swaps li {
@@ -236,7 +218,6 @@
     .hero h1 { margin-top: auto; padding-top: 40px; }
     .hero__sub, .hero__lead, .label, .prose, .versus, .myth, .spec, .sources, .sansao { grid-column: 1 / -1; }
     .hero__lead { margin-top: 14px; }
-    .video__player, .video__text { grid-column: 1 / -1; }
     .life { height: 360svh; }
     .life__year { grid-column: 1 / -1; font-size: 34vw; }
     .life__event { grid-column: 1 / -1; min-height: 4.2em; }
@@ -257,8 +238,6 @@
     .bar .bar__mid { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .video__play { transition: none; }
-    .video__player button:hover .video__play { transform: none; }
     .life { height: auto; }
     .life__stage { position: relative; height: auto; }
     .life__world li { opacity: 1; transition: none; }
@@ -313,21 +292,6 @@
     <div class="versus">
       <div><time datetime="2013">2013</time><b>PlayStation 4</b><span class="note">chega ao Brasil por R$ 3.999</span></div>
       <div><time datetime="2015">2015</time><b>Master System</b><span class="note">novo, com 132 jogos na memória</span></div>
-    </div>
-
-    <div class="video">
-      <div class="video__player" data-video="nqdFijIpx98">
-        <button type="button" aria-label="Assistir ao vídeo: No Brasil, a Sega venceu a Nintendo. Eis como">
-          <img src="video.webp" alt="" width="1280" height="720" loading="lazy" />
-          <span class="video__play"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>Assistir, 7:53</span>
-        </button>
-      </div>
-      <div class="video__text">
-        <p class="note">Em vídeo, no Bit Perdido</p>
-        <p class="title">No Brasil, a Sega venceu a Nintendo. Eis como</p>
-        <p class="note">Este dossiê é a versão para ler com calma, com as datas, os números e as fontes.</p>
-        <p><a href="https://www.youtube.com/watch?v=nqdFijIpx98" target="_blank" rel="noopener">Abrir no YouTube<span class="visually-hidden"> (abre em nova aba)</span></a></p>
-      </div>
     </div>
   </section>
 
@@ -519,17 +483,15 @@
       <li>Hardware.com.br, Street Fighter II no Master System, 21 out 2024</li>
       <li>Canaltech, "Master System no Brasil: por que vendeu por tantos anos", 2025</li>
       <li>Olhar Digital, "Master System comemora 30 anos no Brasil", 4 set 2019</li>
-      <li>Foto da miniatura do vídeo: Vitorperrut555, Wikimedia Commons, CC BY 4.0</li>
     </ul>
   </section>
 </main>
 
 <footer class="foot">
-  <p><strong>Dossiê da Holeshot.</strong> As histórias que os games esqueceram, uma por mês, com vídeo no Bit Perdido.</p>
+  <p><strong>Dossiê da Holeshot.</strong> As histórias que os games esqueceram, uma por mês.</p>
   <nav aria-label="Links">
     <a href="../">Todos os dossiês</a>
     <a href="../../">Portfólio</a>
-    <a href="https://www.youtube.com/@bitperdidotv" target="_blank" rel="noopener">Bit Perdido no YouTube</a>
   </nav>
 </footer>
 
@@ -620,13 +582,6 @@
     const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
     setYear(Math.round(1989 + p * 26), p);
   }
-
-  /* ---------- vídeo: só carrega o YouTube quando a pessoa clica ---------- */
-  const player = $("[data-video]");
-  player.querySelector("button").addEventListener("click", () => {
-    const id = player.dataset.video;
-    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="No Brasil, a Sega venceu a Nintendo. Eis como" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  });
 
   let raf = 0;
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; updateHero(); updateLife(); }); }, { passive: true });
