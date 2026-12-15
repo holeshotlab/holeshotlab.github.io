@@ -8,3 +8,22 @@ og/
 # Documentos pessoais (não publicar)
 Curriculo_*.docx
 *_RASCUNHO.md
+
+# Trabalho interno (não publicar) — 15/12/2026
+# Contrato, prospecção, protótipos, referências de terceiros, marca, textos e vídeo.
+/servico-agencias/
+/prototipos/
+/referencias/
+/Moodboard/
+/marca/
+/textos/
+/video/
+/instagram/
+/papel-de-parede/
+/produto-portfolio-ia/
+/framer-templates/
+/PRODUCT.md
+
+# Dossiê sem vídeo ainda: só publicar quando o vídeo do Bit Perdido existir
+# (para publicar, apague esta linha antes do commit)
+/dossies/virtual-boy/
