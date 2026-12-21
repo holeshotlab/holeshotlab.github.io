@@ -1,0 +1,191 @@
+{
+ "atualizado_em": "2026-12-21",
+ "estudio": {
+  "nome": "Holeshot",
+  "descricao": "Estúdio de web design que desenha sites do zero para pequenos negócios.",
+  "posicionamento": "Um estúdio que trata site como peça de design, e design como ferramenta de venda.",
+  "assinatura": "BE THE FIRST.",
+  "fundacao": "2026",
+  "fundador": "João Lucas Mello",
+  "publico": "Pequenos negócios",
+  "pagina": "sobre.html",
+  "email": "holeshot.lab@proton.me"
+ },
+ "servicos": [
+  {
+   "id": "landing-page",
+   "nome": "Landing page",
+   "resumo": "Página única com um objetivo definido: campanha, oferta ou lançamento.",
+   "para_quem": "Negócios com uma oferta, uma campanha ou um lançamento para divulgar.",
+   "problema": "Quem chega por um anúncio precisa entender a oferta com rapidez. Um site com muitos caminhos dispersa essa visita.",
+   "beneficio": "A página inteira conduz a uma única ação: contato, compra ou inscrição.",
+   "tamanho": "1 página",
+   "quando_escolher": "Quando a página tem um único objetivo.",
+   "preco_minimo": {
+    "BRL": 1250
+   },
+   "preco_texto": "A partir de R$ 1.250",
+   "prazo": "10 dias úteis",
+   "inclui": [
+    "1 página com até 7 seções",
+    "Textos revisados com o cliente",
+    "Versão para celular",
+    "Botão de contato e formulário",
+    "Preparação para a busca e cadastro no Google Search Console",
+    "Publicação e configuração do domínio",
+    "2 rodadas de ajuste"
+   ],
+   "pagamento": "50% para começar e 50% na entrega, antes da publicação"
+  },
+  {
+   "id": "site-sob-medida",
+   "nome": "Site sob medida",
+   "resumo": "De 3 a 5 páginas, com estrutura e desenho próprios.",
+   "para_quem": "Negócios que precisam explicar quem são, o que fazem e como contratar. É o site institucional da Holeshot.",
+   "problema": "Quando o cliente compara opções, uma página só ou um perfil de rede social deixa perguntas sem resposta.",
+   "beneficio": "Cada assunto tem a própria página, e o cliente chega ao contato mais informado.",
+   "tamanho": "3 a 5 páginas",
+   "quando_escolher": "Quando o negócio tem mais de um serviço ou público.",
+   "preco_minimo": {
+    "BRL": 2450
+   },
+   "preco_texto": "A partir de R$ 2.450",
+   "prazo": "20 dias úteis",
+   "inclui": [
+    "3 a 5 páginas",
+    "Tudo o que a landing page inclui",
+    "Perfil da empresa no Google",
+    "3 rodadas de ajuste"
+   ],
+   "pagamento": "50% para começar e 50% na entrega, antes da publicação"
+  },
+  {
+   "id": "projeto-especial",
+   "nome": "Projeto especial",
+   "resumo": "Simuladores, animações e ferramentas desenvolvidos para o projeto. O orçamento é definido após a conversa inicial.",
+   "para_quem": "Marcas, eventos e lançamentos que pedem uma experiência própria.",
+   "problema": "Alguns projetos pedem recursos que a estrutura comum de um site não oferece.",
+   "beneficio": "O formato do site nasce da ideia, com movimento e interação desenhados para ela.",
+   "tamanho": "Definido na conversa",
+   "quando_escolher": "Quando a experiência faz parte do que está sendo vendido.",
+   "preco_texto": "Sob proposta",
+   "prazo": "Definido na proposta",
+   "inclui": [
+    "Simulador, animação ou ferramenta sob medida",
+    "Escopo escrito na proposta"
+   ],
+   "pagamento": "40% para começar, 30% na aprovação do conceito e 30% na entrega"
+  }
+ ],
+ "condicoes": "O prazo conta a partir da entrega de textos e fotos. Escopo, prazo e valor final ficam registrados na proposta, antes do início do projeto.",
+ "processo": [
+  {
+   "etapa": 1,
+   "nome": "Conversa",
+   "descricao": "O estúdio levanta o que o negócio oferece, quem compra e o que o site precisa resolver. Isso define a estrutura das páginas."
+  },
+  {
+   "etapa": 2,
+   "nome": "Rascunho",
+   "descricao": "As páginas ganham estrutura e uma primeira direção visual. O desenvolvimento começa depois que o desenho é aprovado."
+  },
+  {
+   "etapa": 3,
+   "nome": "Ajuste fino",
+   "descricao": "Textos, imagens e animações são revisados em conjunto, no computador e no celular."
+  },
+  {
+   "etapa": 4,
+   "nome": "Largada",
+   "descricao": "O site é publicado no domínio do negócio, com títulos, descrições e endereços organizados para a busca."
+  }
+ ],
+ "projetos": [
+  {
+   "id": "campeonato-citrino",
+   "nome": "Campeonato Citrino High Level",
+   "categoria": "Site de evento",
+   "ano": "2026",
+   "situacao": "Entregue e no ar",
+   "contexto": "A 4ª edição de um campeonato online e internacional de lash lift, brow lamination e extensão de pestanas, organizado em Portugal e aberto a iniciantes e avançadas.",
+   "desafio": "São seis categorias, dois níveis, prazos e regras de foto. A inscrição acontece por mensagem no Instagram, então a pessoa precisa entender tudo antes de escrever.",
+   "solucao": "A primeira tela diz o que é, para quem é, quanto custa e como entrar. Depois, a página segue a ordem das dúvidas: categorias, datas, passos, preço, regras e perguntas.",
+   "recursos": [
+    "Página única com menu por seções",
+    "Preço em euro e em real, lado a lado",
+    "O mesmo botão de inscrição ao longo da página",
+    "Galeria de trabalhos e perguntas frequentes"
+   ],
+   "pagina": "campeonato-citrino.html",
+   "site": "https://campeonato-citrino.pages.dev"
+  },
+  {
+   "id": "catherine-cunha",
+   "nome": "Catherine Cunha",
+   "categoria": "Site de estúdio de beleza",
+   "ano": "2026",
+   "situacao": "Pronto, ainda não publicado",
+   "contexto": "Site de um estúdio de lash e brow em Vila Nova de Gaia, com serviços e cursos.",
+   "pagina": "index.html#trabalhos"
+  }
+ ],
+ "perguntas": [
+  {
+   "assunto": "Conteúdo",
+   "pergunta": "Preciso ter textos e fotos prontos?",
+   "resposta": "Não para começar a conversa. O estúdio indica o que falta e revisa os textos com o cliente. Fotos profissionais e textos escritos do zero ficam fora do pacote."
+  },
+  {
+   "assunto": "Prazo",
+   "pergunta": "Quanto tempo leva para o site ficar pronto?",
+   "resposta": "A landing page leva 10 dias úteis, e o site sob medida, 20. O prazo conta a partir da entrega de textos e fotos. Quando já existe um projeto em andamento, a proposta informa a data de início."
+  },
+  {
+   "assunto": "Celular",
+   "pergunta": "O site funciona bem no celular?",
+   "resposta": "Sim. Cada página é desenhada e testada também para telas de celular."
+  },
+  {
+   "assunto": "Google",
+   "pergunta": "O meu site vai aparecer no Google?",
+   "resposta": "O site é entregue com títulos, textos e endereços organizados para a busca. A posição nos resultados depende de outros fatores e não pode ser garantida."
+  },
+  {
+   "assunto": "Serviços",
+   "pergunta": "Landing page ou site sob medida: qual escolher?",
+   "resposta": "A landing page atende a um objetivo único, como divulgar uma oferta. O site sob medida tem de 3 a 5 páginas e apresenta o negócio por completo. A conversa inicial ajuda a definir o formato."
+  },
+  {
+   "assunto": "Manutenção",
+   "pergunta": "Consigo mudar o site depois que ele estiver no ar?",
+   "resposta": "Sim. A manutenção mensal inclui hospedagem, backup, até 1 hora de ajustes e uma verificação do site. O primeiro mês já está incluído, e o cancelamento pede 30 dias de aviso."
+  },
+  {
+   "assunto": "Pagamento",
+   "pergunta": "Como funciona o pagamento?",
+   "resposta": "Landing page e site sob medida: 50% para começar e 50% na entrega, antes da publicação. Projeto especial: 40% para começar, 30% na aprovação do conceito e 30% na entrega. No Brasil, o pagamento é feito por Pix."
+  }
+ ],
+ "pagamento_brasil": "Pix",
+ "fora_do_pacote": [
+  "Domínio, pago pelo cliente e registrado no nome dele",
+  "Fotos profissionais",
+  "Textos escritos do zero",
+  "Rodadas extras de ajuste, cobradas por hora"
+ ],
+ "manutencao": {
+  "inclui": [
+   "Hospedagem",
+   "Backup",
+   "Até 1 hora de ajustes por mês",
+   "Verificação mensal do site"
+  ],
+  "primeiro_mes": "Incluído nos pacotes",
+  "cancelamento": "Aviso de 30 dias",
+  "preco_texto": "A partir de R$ 120 por mês",
+  "preco_minimo": {
+   "BRL": 120
+  }
+ },
+ "formulario_chave": "c50ef8b3-77e0-4690-9dfa-bd3a44a68287"
+}

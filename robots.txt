@@ -1,0 +1,5 @@
+# Buscadores e agentes de IA podem ler o site inteiro.
+User-agent: *
+Allow: /
+
+Sitemap: https://holeshotlab.github.io/sitemap.xml

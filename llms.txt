@@ -1,0 +1,24 @@
+# Holeshot
+
+> Estúdio de web design que desenha sites do zero para pequenos negócios. Um estúdio que trata site como peça de design, e design como ferramenta de venda.
+
+Contato: holeshot.lab@proton.me · Formulário: https://holeshotlab.github.io/orcamento.html. O prazo conta a partir da entrega de textos e fotos. Escopo, prazo e valor final ficam registrados na proposta, antes do início do projeto.
+
+## Páginas
+
+- [Início](https://holeshotlab.github.io/): apresentação, processo, trabalhos, preços por país e perguntas
+- [Sobre o estúdio](https://holeshotlab.github.io/sobre.html): origem do nome, princípios, para quem e como trabalha
+- [Serviços e preços](https://holeshotlab.github.io/servicos.html): comparação dos três formatos
+- [Pedir um orçamento](https://holeshotlab.github.io/orcamento.html): formulário de contato; só a pessoa envia
+- [Campeonato Citrino](https://holeshotlab.github.io/campeonato-citrino.html): projeto entregue e no ar
+- [Notas do estúdio](https://holeshotlab.github.io/blog.html): todos os artigos
+
+## Dados
+
+- [Informações em JSON](https://holeshotlab.github.io/dados/holeshot.json): identidade, serviços, processo, projetos e perguntas
+
+## Notas do estúdio
+
+- [O que a primeira tela do seu site precisa dizer.](https://holeshotlab.github.io/primeira-tela-do-site.html)
+- [Site ou só Instagram: quando cada um faz sentido](https://holeshotlab.github.io/site-ou-instagram.html)
+- [Como escolher fotos para o site do seu negócio](https://holeshotlab.github.io/fotos-para-o-site.html)
