@@ -9,7 +9,17 @@
   "fundador": "João Lucas Mello",
   "publico": "Pequenos negócios",
   "pagina": "sobre.html",
-  "email": "holeshot.lab@proton.me"
+  "email": "holeshot.lab@proton.me",
+  "redes": [
+   {
+    "nome": "Instagram",
+    "url": "https://www.instagram.com/holeshot.lab/"
+   },
+   {
+    "nome": "Pinterest",
+    "url": "https://br.pinterest.com/holeshotlab/"
+   }
+  ]
  },
  "servicos": [
   {
