@@ -56,7 +56,7 @@
   const chegou = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { chegou.unobserve(e.target); gira(e.target, 1100, 24); }
   }), { rootMargin: '0px 0px -5% 0px' });
-  document.querySelectorAll('.heroi-texto h1, #trabalhos .titulo, #precos .titulo').forEach(h => perto.observe(h));
+  document.querySelectorAll('.heroi-texto h1 > span, #trabalhos .titulo, #precos .titulo').forEach(h => perto.observe(h));
 
   /* Botões: giram cada vez que aparecem e quando o mouse passa por cima. */
   function giraBotao(el) {
@@ -66,8 +66,8 @@
     monta(el); gira(el, 700, 18);
   }
   const aparece = new IntersectionObserver(es => es.forEach(e => { 
-    /* no menu, espera os degraus terminarem de cair */
-    if (e.isIntersecting) setTimeout(giraBotao, e.target.closest('.painel') ? 650 : 0, e.target); }), { rootMargin: '0px 0px -6% 0px' });
+    /* no menu, espera o menu abrir */
+    if (e.isIntersecting) setTimeout(giraBotao, e.target.closest('.painel') ? 420 : 0, e.target); }), { rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.cta-rolo > span, .plano a, .botao, .acao').forEach(el => {
     el.classList.add('rolo-botao'); aparece.observe(el);
     dono(el).addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') giraBotao(el); });

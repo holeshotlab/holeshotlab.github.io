@@ -1,8 +1,8 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-22",
  "estudio": {
   "nome": "Holeshot",
-  "descricao": "Estúdio de web design que desenha sites do zero para pequenos negócios.",
+  "descricao": "Estúdio de web design que cria sites com direção de arte própria para pequenos negócios, no Brasil e em Portugal.",
   "posicionamento": "Um estúdio que trata site como peça de design, e design como ferramenta de venda.",
   "assinatura": "BE THE FIRST.",
   "fundacao": "2026",
@@ -25,10 +25,10 @@
   {
    "id": "landing-page",
    "nome": "Landing page",
-   "resumo": "Página única com um objetivo definido: campanha, oferta ou lançamento.",
+   "resumo": "Página única com conceito visual próprio e um objetivo definido: campanha, oferta ou lançamento.",
    "para_quem": "Negócios com uma oferta, uma campanha ou um lançamento para divulgar.",
    "problema": "Quem chega por um anúncio precisa entender a oferta com rapidez. Um site com muitos caminhos dispersa essa visita.",
-   "beneficio": "A página inteira conduz a uma única ação: contato, compra ou inscrição.",
+   "beneficio": "O desenho pertence à oferta, e a página inteira conduz a uma única ação: contato, compra ou inscrição.",
    "tamanho": "1 página",
    "quando_escolher": "Quando a página tem um único objetivo.",
    "preco_minimo": {
@@ -37,6 +37,7 @@
    "preco_texto": "A partir de R$ 1.250",
    "prazo": "10 dias úteis",
    "inclui": [
+    "Conceito visual do site: letra, cor, imagem e composição",
     "1 página com até 7 seções",
     "Textos revisados com o cliente",
     "Versão para celular",
@@ -58,10 +59,10 @@
   {
    "id": "site-sob-medida",
    "nome": "Site sob medida",
-   "resumo": "De 3 a 5 páginas, com estrutura e desenho próprios.",
-   "para_quem": "Negócios que precisam explicar quem são, o que fazem e como contratar. É o site institucional da Holeshot.",
-   "problema": "Quando o cliente compara opções, uma página só ou um perfil de rede social deixa perguntas sem resposta.",
-   "beneficio": "Cada assunto tem a própria página, e o cliente chega ao contato mais informado.",
+   "resumo": "Um conceito visual próprio, com letra, cor e imagem escolhidas para o negócio, em 3 a 5 páginas.",
+   "para_quem": "Negócios que não querem parecer com os outros do mesmo ramo e precisam explicar o que fazem e como contratar. É o site institucional da Holeshot.",
+   "problema": "Quando o cliente compara opções, sites parecidos não ajudam a escolher, e um perfil de rede social deixa perguntas sem resposta.",
+   "beneficio": "O negócio passa a ter uma imagem própria, cada assunto tem a sua página, e o cliente chega ao contato mais informado.",
    "tamanho": "3 a 5 páginas",
    "quando_escolher": "Quando o negócio tem mais de um serviço ou público.",
    "preco_minimo": {
@@ -98,6 +99,7 @@
    "prazo": "Definido na proposta",
    "inclui": [
     "Simulador, animação ou ferramenta sob medida",
+    "Exemplo: um simulador em que o visitante monta o pedido e vê o resultado na tela",
     "Escopo escrito na proposta"
    ],
    "pagamento": "40% para começar, 30% na aprovação do conceito e 30% na entrega"
@@ -108,12 +110,12 @@
   {
    "etapa": 1,
    "nome": "Conversa",
-   "descricao": "O estúdio levanta o que o negócio oferece, quem compra e o que o site precisa resolver. Isso define a estrutura das páginas."
+   "descricao": "O estúdio levanta o que o negócio oferece, quem compra e com quem ele é comparado. Isso define o que o site precisa dizer e do que precisa se diferenciar."
   },
   {
    "etapa": 2,
-   "nome": "Rascunho",
-   "descricao": "As páginas ganham estrutura e uma primeira direção visual. O desenvolvimento começa depois que o desenho é aprovado."
+   "nome": "Conceito",
+   "descricao": "Letra, cor, imagem e composição são definidas a partir de uma ideia para o negócio. O desenvolvimento começa depois que o conceito é aprovado."
   },
   {
    "etapa": 3,
@@ -134,8 +136,8 @@
    "ano": "2026",
    "situacao": "Entregue e no ar",
    "contexto": "A 4ª edição de um campeonato online e internacional de lash lift, brow lamination e extensão de pestanas, organizado em Portugal e aberto a iniciantes e avançadas.",
-   "desafio": "São seis categorias, dois níveis, prazos e regras de foto. A inscrição acontece por mensagem no Instagram, então a pessoa precisa entender tudo antes de escrever.",
-   "solucao": "A primeira tela diz o que é, para quem é, quanto custa e como entrar. Depois, a página segue a ordem das dúvidas: categorias, datas, passos, preço, regras e perguntas.",
+   "desafio": "São seis categorias, dois níveis, prazos e regras de foto. A página precisava ter presença de evento e, ao mesmo tempo, explicar tudo antes da inscrição, que acontece por mensagem no Instagram.",
+   "solucao": "Uma primeira tela dividida entre movimento e informação, três letras com funções separadas e uma paleta de marrom, laranja queimado e creme. A página segue a ordem das dúvidas, das categorias às perguntas.",
    "recursos": [
     "Página única com menu por seções",
     "Preço em euro e em real, lado a lado",
@@ -143,7 +145,25 @@
     "Galeria de trabalhos e perguntas frequentes"
    ],
    "pagina": "campeonato-citrino.html",
-   "site": "https://campeonato-citrino.pages.dev"
+   "site": "https://campeonato-citrino.pages.dev",
+   "decisoes": [
+    {
+     "titulo": "Primeira tela",
+     "texto": "A tela se divide em duas. De um lado, silhuetas em movimento, sem foto de procedimento. Do outro, a chamada, o preço e o botão respondem o que é, para quem é, quanto custa e como entrar."
+    },
+    {
+     "titulo": "Tipografia",
+     "texto": "Cada letra tem uma função. A Schibsted Grotesk informa. A Cormorant destaca valores, datas e a segunda metade das frases. A Pinyon Script aparece só na assinatura do evento."
+    },
+    {
+     "titulo": "Cor",
+     "texto": "O marrom escuro sustenta títulos, menu e botões. O laranja queimado marca números e destaques. O creme é o fundo da leitura, e o verde-água completa a paleta."
+    },
+    {
+     "titulo": "Ritmo",
+     "texto": "A página segue a ordem das dúvidas: categorias, datas, passos, preço, regras e perguntas. As fotos de trabalho entram grandes, e o botão de inscrição é o mesmo do começo ao fim."
+    }
+   ]
   },
   {
    "id": "catherine-cunha",
@@ -156,6 +176,16 @@
   }
  ],
  "perguntas": [
+  {
+   "assunto": "Design",
+   "pergunta": "O que é direção de arte em um site?",
+   "resposta": "É a decisão sobre como o negócio deve ser visto: letra, cor, imagem, composição e movimento, escolhidos juntos a partir de uma ideia. É o que impede dois sites do mesmo ramo de ficarem iguais."
+  },
+  {
+   "assunto": "Marca",
+   "pergunta": "O site segue a marca que o negócio já tem?",
+   "resposta": "Sim. O logotipo e as cores existentes são o ponto de partida. A direção de arte define como eles aparecem na tela, com a letra, as imagens e a composição."
+  },
   {
    "assunto": "Conteúdo",
    "pergunta": "Preciso ter textos e fotos prontos?",
@@ -185,6 +215,11 @@
    "assunto": "Manutenção",
    "pergunta": "Consigo mudar o site depois que ele estiver no ar?",
    "resposta": "Sim. A manutenção mensal inclui hospedagem, backup, até 1 hora de ajustes e uma verificação do site. O primeiro mês já está incluído, e o cancelamento pede 30 dias de aviso."
+  },
+  {
+   "assunto": "Atendimento",
+   "pergunta": "O estúdio atende em Portugal?",
+   "resposta": "Sim. O projeto é conduzido à distância, no Brasil e em Portugal, com as mesmas etapas e a mesma proposta por escrito."
   },
   {
    "assunto": "Pagamento",

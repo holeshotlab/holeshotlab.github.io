@@ -1,8 +1,8 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-22",
  "estudio": {
   "nome": "Holeshot",
-  "descricao": "A web design studio that designs websites from scratch for small businesses.",
+  "descricao": "A web design studio that creates websites with their own art direction for small businesses, working remotely across countries.",
   "posicionamento": "A studio that treats a website as a piece of design, and design as a sales tool.",
   "assinatura": "BE THE FIRST.",
   "fundacao": "2026",
@@ -25,10 +25,10 @@
   {
    "id": "landing-page",
    "nome": "Landing page",
-   "resumo": "A single page with one defined goal: a campaign, an offer or a launch.",
+   "resumo": "A single page with its own visual concept and one defined goal: a campaign, an offer or a launch.",
    "para_quem": "Businesses with an offer, a campaign or a launch to promote.",
    "problema": "People who arrive from an ad need to understand the offer quickly. A website with many paths scatters that visit.",
-   "beneficio": "The whole page leads to a single action: contact, purchase or registration.",
+   "beneficio": "The design belongs to the offer, and the whole page leads to a single action: contact, purchase or registration.",
    "tamanho": "1 page",
    "quando_escolher": "When the page has a single goal.",
    "preco_minimo": {
@@ -37,6 +37,7 @@
    "preco_texto": "From R$ 1,250 in Brazil",
    "prazo": "10 business days",
    "inclui": [
+    "Visual concept for the website: type, color, imagery and composition",
     "1 page with up to 7 sections",
     "Copy reviewed with the client",
     "Mobile version",
@@ -58,10 +59,10 @@
   {
    "id": "site-sob-medida",
    "nome": "Custom website",
-   "resumo": "3 to 5 pages, with their own structure and design.",
-   "para_quem": "Businesses that need to explain who they are, what they do and how to hire them. It is Holeshot's company website format.",
-   "problema": "When a customer is comparing options, a single page or a social media profile leaves questions unanswered.",
-   "beneficio": "Each subject has its own page, and the customer reaches out better informed.",
+   "resumo": "A visual concept of its own, with type, color and imagery chosen for the business, across 3 to 5 pages.",
+   "para_quem": "Businesses that do not want to look like the others in their field and need to explain what they do and how to hire them. This is Holeshot's full business website.",
+   "problema": "When customers compare options, similar websites do not help them choose, and a social media profile leaves questions unanswered.",
+   "beneficio": "The business gains an image of its own, each subject has its page, and customers reach out better informed.",
    "tamanho": "3 to 5 pages",
    "quando_escolher": "When the business has more than one service or audience.",
    "preco_minimo": {
@@ -98,6 +99,7 @@
    "prazo": "Set in the proposal",
    "inclui": [
     "Custom simulator, animation or tool",
+    "Example: a simulator where visitors build their order and see the result on screen",
     "Scope written into the proposal"
    ],
    "pagamento": "40% to start, 30% when the concept is approved and 30% on delivery"
@@ -108,12 +110,12 @@
   {
    "etapa": 1,
    "nome": "Conversation",
-   "descricao": "The studio maps out what the business offers, who buys from it and what the website needs to solve. That defines the structure of the pages."
+   "descricao": "The studio maps out what the business offers, who buys from it and who it is compared with. That defines what the website needs to say and what it needs to stand apart from."
   },
   {
    "etapa": 2,
-   "nome": "Draft",
-   "descricao": "The pages take shape, with a first visual direction. Development starts once the design is approved."
+   "nome": "Concept",
+   "descricao": "Type, color, imagery and composition are defined from one idea for the business. Development starts once the concept is approved."
   },
   {
    "etapa": 3,
@@ -134,8 +136,8 @@
    "ano": "2026",
    "situacao": "Delivered and live",
    "contexto": "The 4th edition of an international online championship for lash lift, brow lamination and lash extensions, organized in Portugal and open to beginner and advanced competitors.",
-   "desafio": "There are six categories, two levels, deadlines and photo rules. Registration happens by message on Instagram, so people need to understand everything before writing.",
-   "solucao": "The first screen says what it is, who it is for, how much it costs and how to enter. From there, the page follows the order of people's questions: categories, dates, steps, price, rules and FAQ.",
+   "desafio": "There are six categories, two levels, deadlines and photo rules. The page needed the presence of an event and, at the same time, had to explain everything before registration, which happens by Instagram message.",
+   "solucao": "A first screen split between motion and information, three typefaces with separate roles and a palette of brown, burnt orange and cream. The page follows the order of the questions people ask, from categories to FAQs.",
    "recursos": [
     "Single page with a menu by section",
     "Prices in euros and Brazilian reais, side by side",
@@ -143,7 +145,25 @@
     "Gallery of work and frequent questions"
    ],
    "pagina": "en/campeonato-citrino.html",
-   "site": "https://campeonato-citrino.pages.dev"
+   "site": "https://campeonato-citrino.pages.dev",
+   "decisoes": [
+    {
+     "titulo": "First screen",
+     "texto": "The screen is split in two. On one side, silhouettes in motion, with no treatment photo. On the other, the headline, the price and the button answer what it is, who it is for, how much it costs and how to enter."
+    },
+    {
+     "titulo": "Typography",
+     "texto": "Each typeface has a role. Schibsted Grotesk informs. Cormorant highlights prices, dates and the second half of sentences. Pinyon Script appears only in the event’s signature."
+    },
+    {
+     "titulo": "Color",
+     "texto": "Dark brown carries headings, menu and buttons. Burnt orange marks numbers and highlights. Cream is the background for reading, and aqua completes the palette."
+    },
+    {
+     "titulo": "Rhythm",
+     "texto": "The page follows the order of the questions people ask: categories, dates, steps, price, rules and FAQs. Photos of the work appear large, and the registration button is the same from start to finish."
+    }
+   ]
   },
   {
    "id": "catherine-cunha",
@@ -156,6 +176,16 @@
   }
  ],
  "perguntas": [
+  {
+   "assunto": "Design",
+   "pergunta": "What is art direction on a website?",
+   "resposta": "It is the decision about how the business should be seen: type, color, imagery, composition and motion, chosen together from one idea. It is what keeps two websites in the same field from looking the same."
+  },
+  {
+   "assunto": "Brand",
+   "pergunta": "Does the website follow the brand the business already has?",
+   "resposta": "Yes. The existing logo and colors are the starting point. Art direction defines how they appear on screen, along with type, imagery and composition."
+  },
   {
    "assunto": "Content",
    "pergunta": "Do I need copy and photos ready?",
@@ -185,6 +215,11 @@
    "assunto": "Maintenance",
    "pergunta": "Can I change the website after it goes live?",
    "resposta": "Yes. Monthly maintenance includes hosting, backups, up to 1 hour of changes and a website check. The first month is included, and cancellation takes 30 days' notice."
+  },
+  {
+   "assunto": "Availability",
+   "pergunta": "Does the studio work with clients in other countries?",
+   "resposta": "Yes. Projects are run remotely, with the same stages and the same written proposal in every country."
   },
   {
    "assunto": "Payment",
