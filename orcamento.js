@@ -2,6 +2,7 @@
    Com data-chave, o pedido vai ao e-mail do estúdio pelo Web3Forms. Sem a chave, ou se o envio falhar,
    a página mostra o texto pronto para seguir pelo e-mail da própria pessoa. */
 (() => {
+  const ingles = document.documentElement.lang === 'en', t = (pt, en) => ingles ? en : pt;
   const el = id => document.getElementById(id);
   const form = el('pedido'), resultado = el('resultado'), enviado = el('enviado'), texto = el('mensagem'), aviso = el('aviso');
   const { chave, email: destino } = form.dataset, agora = el('enviar-agora');
@@ -26,21 +27,21 @@
     return msg ? 1 : 0;
   };
   const confere = {
-    nome: () => erro('nome', valor('nome') ? '' : 'Informe um nome para a resposta.'),
-    email: () => erro('email', !valor('email') ? 'Informe um e-mail para a resposta.' : campo('email').validity.valid ? '' : 'Confira o e-mail. O formato esperado é nome@exemplo.com.'),
-    tipo: () => erro('tipo', campo('tipo').value ? '' : 'Escolha um formato. Em caso de dúvida, marque "Ainda não sei".'),
-    descricao: () => erro('descricao', valor('descricao') ? '' : 'Descreva em uma ou duas frases o que o negócio faz e precisa.')
+    nome: () => erro('nome', valor('nome') ? '' : t('Informe um nome para a resposta.', 'Enter a name for the reply.')),
+    email: () => erro('email', !valor('email') ? t('Informe um e-mail para a resposta.', 'Enter an email for the reply.') : campo('email').validity.valid ? '' : t('Confira o e-mail. O formato esperado é nome@exemplo.com.', 'Check the email. The expected format is name@example.com.')),
+    tipo: () => erro('tipo', campo('tipo').value ? '' : t('Escolha um formato. Em caso de dúvida, marque "Ainda não sei".', 'Choose a format. If in doubt, select "Not sure yet".')),
+    descricao: () => erro('descricao', valor('descricao') ? '' : t('Descreva em uma ou duas frases o que o negócio faz e precisa.', 'Describe in one or two sentences what the business does and needs.'))
   };
   form.addEventListener('input', e => { if (e.target.closest('[aria-invalid]')) confere[e.target.name]?.(); });
 
   const monta = () => {
-    const linhas = [['Nome', 'nome'], ['E-mail', 'email'], ['Objetivo', 'objetivo'], ['Site ou rede atual', 'endereco'], ['O que o negócio precisa', 'descricao']]
+    const linhas = [[t('Nome', 'Name'), 'nome'], [t('E-mail', 'Email'), 'email'], [t('Objetivo', 'Goal'), 'objetivo'], [t('Site ou rede atual', 'Current website or social media'), 'endereco'], [t('O que o negócio precisa', 'What the business needs'), 'descricao']]
       .map(([r, n]) => [r, valor(n)]).filter(([, v]) => v).map(([r, v]) => `${r}: ${v}`);
-    linhas.splice(2, 0, `Tipo de projeto: ${form.querySelector('input[name=tipo]:checked').dataset.nome}`);
+    linhas.splice(2, 0, `${t('Tipo de projeto', 'Project type')}: ${form.querySelector('input[name=tipo]:checked').dataset.nome}`);
     return linhas.join('\n');
   };
   const link = () => {
-    el('enviar-email').href = `mailto:${destino}?subject=${encodeURIComponent('Pedido de orçamento')}&body=${encodeURIComponent(texto.value).replace(/%0A/g, '%0D%0A')}`;
+    el('enviar-email').href = `mailto:${destino}?subject=${encodeURIComponent(t('Pedido de orçamento', 'Quote request'))}&body=${encodeURIComponent(texto.value).replace(/%0A/g, '%0D%0A')}`;
   };
   texto.addEventListener('input', link);
 
@@ -53,17 +54,17 @@
   const envia = async () => {
     if (enviando) return;
     enviando = true; botoes.forEach(b => { b.disabled = true; }); aviso.textContent = '';
-    const rotulos = botoes.map(b => b.textContent); botoes.forEach(b => { b.textContent = 'Enviando…'; });
+    const rotulos = botoes.map(b => b.textContent); botoes.forEach(b => { b.textContent = t('Enviando…', 'Sending…'); });
     let ok = false;
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({ access_key: chave, subject: 'Pedido de orçamento pelo site', from_name: 'Site Holeshot', name: valor('nome'), email: valor('email'), message: texto.value, botcheck: campo('botcheck').checked })
+        body: JSON.stringify({ access_key: chave, subject: t('Pedido de orçamento pelo site', 'Pedido de orçamento pelo site (em inglês)'), from_name: 'Site Holeshot', name: valor('nome'), email: valor('email'), message: texto.value, botcheck: campo('botcheck').checked })
       });
       ok = r.ok && (await r.json()).success === true;
     } catch { /* sem rede, bloqueio ou demora: segue para a alternativa por e-mail */ }
     botoes.forEach((b, i) => { b.disabled = false; b.textContent = rotulos[i]; }); enviando = false;
-    if (!ok) return mostraTexto('Não foi possível confirmar o envio pelo site. O texto está pronto para seguir por e-mail.', false);
+    if (!ok) return mostraTexto(t('Não foi possível confirmar o envio pelo site. O texto está pronto para seguir por e-mail.', 'The website could not confirm that the request was sent. The text is ready to go by email.'), false);
     el('email-resposta').textContent = valor('email');
     form.hidden = true; resultado.hidden = true; enviado.hidden = false; el('titulo-enviado').focus();
   };
@@ -73,7 +74,7 @@
     e.preventDefault();
     const falhas = confere.nome() + confere.email() + confere.tipo() + confere.descricao();
     if (falhas) {
-      const msg = falhas === 1 ? 'Falta 1 campo para concluir o pedido.' : `Faltam ${falhas} campos para concluir o pedido.`;
+      const msg = falhas === 1 ? t('Falta 1 campo para concluir o pedido.', '1 field is missing to complete the request.') : t(`Faltam ${falhas} campos para concluir o pedido.`, `${falhas} fields are missing to complete the request.`);
       aviso.textContent = msg; resultado.hidden = true;
       const alvo = form.querySelector('[aria-invalid]');
       (alvo.matches('fieldset') ? alvo.querySelector('input') : alvo).focus();
@@ -83,13 +84,13 @@
     texto.value = monta(); aviso.textContent = '';
     /* Um agente de IA nunca envia: a pessoa confere o texto e decide. */
     if (chave && !e.agentInvoked) return envia();
-    mostraTexto('O pedido ainda não foi enviado. O texto abaixo pode ser ajustado antes do envio.', !!chave);
-    if (e.agentInvoked) e.respondWith?.(Promise.resolve('Pedido montado e NÃO enviado. A pessoa precisa conferir o texto e enviar.'));
+    mostraTexto(t('O pedido ainda não foi enviado. O texto abaixo pode ser ajustado antes do envio.', 'The request has not been sent yet. The text below can be adjusted before sending.'), !!chave);
+    if (e.agentInvoked) e.respondWith?.(Promise.resolve(t('Pedido montado e NÃO enviado. A pessoa precisa conferir o texto e enviar.', 'Request prepared and NOT sent. The person needs to review the text and send it.')));
   });
 
   el('copiar').addEventListener('click', async () => {
     const estado = el('copiado');
-    try { await navigator.clipboard.writeText(texto.value); estado.textContent = 'Texto copiado.'; }
-    catch { texto.select(); estado.textContent = 'Selecione e copie o texto acima.'; }
+    try { await navigator.clipboard.writeText(texto.value); estado.textContent = t('Texto copiado.', 'Text copied.'); }
+    catch { texto.select(); estado.textContent = t('Selecione e copie o texto acima.', 'Select and copy the text above.'); }
   });
 })();

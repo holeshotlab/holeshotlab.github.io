@@ -19,55 +19,16 @@
   new IntersectionObserver(([e]) => barra.classList.toggle('no-vermelho', e.isIntersecting),
     { rootMargin: '-42px 0px -100% 0px' }).observe(document.getElementById('contato'));
 
+  /* A barra sai ao descer e volta ao subir, para não passar por cima dos textos. */
+  let ultimo = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - ultimo) < 6) return;
+    barra.classList.toggle('fora', y > ultimo && y > innerHeight * .6);
+    ultimo = y;
+  }, { passive: true });
+
   if (calmo) return;
-
-  /* Títulos em rolo de cassino. O texto original volta ao código assim que o giro termina,
-     para leitores de tela, agentes e copiar e colar nunca encontrarem letras sorteadas. */
-  const LETRAS = 'ABCDEFGHIJKLMNOPRSTUVXZ0123456789';
-  const sorteia = () => LETRAS[Math.floor(Math.random() * LETRAS.length)];
-  const cria = (tag, texto) => { const e = document.createElement(tag); if (texto) e.textContent = texto; return e; };
-  const originais = new WeakMap();
-
-  function monta(h) {
-    originais.set(h, h.innerHTML);
-    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-    let i = 0;
-    [...h.childNodes].forEach(no => {
-      if (no.nodeType !== 3) return;
-      const partes = document.createDocumentFragment();
-      no.textContent.split(/(\s+)/).filter(Boolean).forEach(palavra => {
-        if (/^\s+$/.test(palavra)) { partes.append(' '); return; }
-        const p = cria('span'); p.style.whiteSpace = 'nowrap'; p.setAttribute('aria-hidden', 'true');
-        for (const letra of palavra) {
-          const rolo = cria('span'); rolo.className = 'reel'; rolo.style.setProperty('--i', i++);
-          const fita = cria('span');
-          [sorteia(), sorteia(), sorteia(), sorteia(), letra].forEach((g, k) => {
-            const e = cria('span', g); if (k === 1 || k === 3) e.className = 'neg'; fita.append(e);
-          });
-          rolo.append(cria('i', letra), fita); p.append(rolo);
-        }
-        partes.append(p);
-      });
-      no.replaceWith(partes);
-    });
-    h.classList.add('reel-espera');
-    return i;
-  }
-  function gira(h) {
-    const letras = h.querySelectorAll('.reel').length;
-    h.classList.add('rodar'); h.classList.remove('reel-espera');
-    setTimeout(() => {
-      h.innerHTML = originais.get(h); h.classList.remove('rodar'); h.removeAttribute('aria-label');
-    }, 1100 + letras * 24 + 80);
-  }
-  const titulos = document.querySelectorAll('h1, h2.titulo');
-  const perto = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { perto.unobserve(e.target); monta(e.target); chegou.observe(e.target); }
-  }), { rootMargin: '0px 0px 80px 0px' });
-  const chegou = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { chegou.unobserve(e.target); gira(e.target); }
-  }), { rootMargin: '0px 0px -5% 0px' });
-  titulos.forEach(h => perto.observe(h));
 
   /* Rolagem suave só na roda do mouse (decisão do João, 21/12/2026).
      Roda comum anda em passos de 120; touchpad manda valores quebrados e fica natural. */
@@ -109,7 +70,7 @@
   let pedido = false;
   const confere = () => {
     pedido = false;
-    frase.classList.toggle('trocou', -sobre.getBoundingClientRect().top / 650 > .45);
+    frase.classList.toggle('trocou', -sobre.getBoundingClientRect().top / 380 > .45);
   };
   addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(confere); } }, { passive: true });
   confere();

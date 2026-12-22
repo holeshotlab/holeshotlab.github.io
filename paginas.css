@@ -208,3 +208,18 @@ body{font-size:calc(17px*var(--e))}
 .pote{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .nota-privacidade{margin-top:20px;max-width:36em}
 .botao[disabled]{opacity:.6;cursor:default}
+
+/* letras em rolo nos botões (rolo.js) */
+.reel{--lh:1.6em;position:relative;display:inline-block;height:1.16em;overflow-x:visible;overflow-y:clip;vertical-align:top;margin-block:calc((var(--lh) - 1.16em)/2)}
+.rolo-botao *{pointer-events:none}
+.reel>i{font-style:normal;visibility:hidden;display:block;line-height:1.16em}
+.reel>span{position:absolute;left:0;right:0;top:0;text-align:center;transform:translateY(-80%)}
+.reel>span>span{display:block;height:1.16em;line-height:1.16em}
+.reel .neg{background:#141414;color:#EFEDEA}
+.botao:not(.claro) .reel .neg{background:#F4EFE4;color:#141414}
+.reel-espera .reel>span{transform:translateY(0)}
+.rodar .reel>span{animation:cassino 700ms cubic-bezier(.16,1,.3,1) calc(var(--i)*18ms) both}
+@keyframes cassino{from{transform:translateY(0)}to{transform:translateY(-80%)}}
+
+/* preço da região do visitante (regiao.js) */
+[data-g]{display:none}[data-regiao=br] [data-g=br],[data-regiao=a] [data-g=a],[data-regiao=uk] [data-g=uk],[data-regiao=b] [data-g=b],[data-regiao=c] [data-g=c],[data-regiao=d] [data-g=d]{display:inline}

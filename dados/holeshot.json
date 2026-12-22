@@ -45,7 +45,15 @@
     "Publicação e configuração do domínio",
     "2 rodadas de ajuste"
    ],
-   "pagamento": "50% para começar e 50% na entrega, antes da publicação"
+   "pagamento": "50% para começar e 50% na entrega, antes da publicação",
+   "precos_iniciais": {
+    "br": "R$ 1.250",
+    "a": "US$ 700",
+    "uk": "£ 550",
+    "b": "€ 650",
+    "c": "€ 400",
+    "d": "US$ 350"
+   }
   },
   {
    "id": "site-sob-medida",
@@ -67,7 +75,15 @@
     "Perfil da empresa no Google",
     "3 rodadas de ajuste"
    ],
-   "pagamento": "50% para começar e 50% na entrega, antes da publicação"
+   "pagamento": "50% para começar e 50% na entrega, antes da publicação",
+   "precos_iniciais": {
+    "br": "R$ 2.450",
+    "a": "US$ 1.800",
+    "uk": "£ 1.400",
+    "b": "€ 1.600",
+    "c": "€ 900",
+    "d": "US$ 800"
+   }
   },
   {
    "id": "projeto-especial",
@@ -195,7 +211,23 @@
   "preco_texto": "A partir de R$ 120 por mês",
   "preco_minimo": {
    "BRL": 120
+  },
+  "precos_iniciais": {
+   "br": "R$ 120",
+   "a": "US$ 49",
+   "uk": "£ 39",
+   "b": "€ 45",
+   "c": "€ 29",
+   "d": "US$ 25"
   }
  },
- "formulario_chave": "c50ef8b3-77e0-4690-9dfa-bd3a44a68287"
+ "formulario_chave": "c50ef8b3-77e0-4690-9dfa-bd3a44a68287",
+ "regioes": {
+  "br": "Brasil",
+  "a": "EUA, Canadá, Austrália, Nova Zelândia, Suíça, países nórdicos, Irlanda, Emirados e Singapura",
+  "uk": "Reino Unido",
+  "b": "Alemanha, França, Holanda, Bélgica, Áustria e Luxemburgo",
+  "c": "Portugal, Espanha, Itália, Grécia, Polônia, Tchéquia e vizinhos",
+  "d": "América Latina e demais países"
+ }
 }

@@ -6,12 +6,16 @@ Contato: holeshot.lab@proton.me · Formulário: https://holeshotlab.github.io/or
 
 ## Páginas
 
-- [Início](https://holeshotlab.github.io/): apresentação, processo, trabalhos, preços por país e perguntas
+- [Início](https://holeshotlab.github.io/): apresentação, processo, trabalhos, preços por região e perguntas
 - [Sobre o estúdio](https://holeshotlab.github.io/sobre.html): origem do nome, princípios, para quem e como trabalha
 - [Serviços e preços](https://holeshotlab.github.io/servicos.html): comparação dos três formatos
 - [Pedir um orçamento](https://holeshotlab.github.io/orcamento.html): formulário de contato; só a pessoa envia
 - [Campeonato Citrino](https://holeshotlab.github.io/campeonato-citrino.html): projeto entregue e no ar
 - [Notas do estúdio](https://holeshotlab.github.io/blog.html): todos os artigos
+
+## English
+
+- [Home](https://holeshotlab.github.io/en/) · [Services and prices](https://holeshotlab.github.io/en/services.html) · [Request a quote](https://holeshotlab.github.io/en/quote.html)
 
 ## Dados
 

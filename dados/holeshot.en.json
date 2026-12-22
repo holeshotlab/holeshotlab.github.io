@@ -1,0 +1,233 @@
+{
+ "atualizado_em": "2026-12-21",
+ "estudio": {
+  "nome": "Holeshot",
+  "descricao": "A web design studio that designs websites from scratch for small businesses.",
+  "posicionamento": "A studio that treats a website as a piece of design, and design as a sales tool.",
+  "assinatura": "BE THE FIRST.",
+  "fundacao": "2026",
+  "fundador": "João Lucas Mello",
+  "publico": "Small businesses",
+  "pagina": "en/about.html",
+  "email": "holeshot.lab@proton.me",
+  "redes": [
+   {
+    "nome": "Instagram",
+    "url": "https://www.instagram.com/holeshot.lab/"
+   },
+   {
+    "nome": "Pinterest",
+    "url": "https://br.pinterest.com/holeshotlab/"
+   }
+  ]
+ },
+ "servicos": [
+  {
+   "id": "landing-page",
+   "nome": "Landing page",
+   "resumo": "A single page with one defined goal: a campaign, an offer or a launch.",
+   "para_quem": "Businesses with an offer, a campaign or a launch to promote.",
+   "problema": "People who arrive from an ad need to understand the offer quickly. A website with many paths scatters that visit.",
+   "beneficio": "The whole page leads to a single action: contact, purchase or registration.",
+   "tamanho": "1 page",
+   "quando_escolher": "When the page has a single goal.",
+   "preco_minimo": {
+    "BRL": 1250
+   },
+   "preco_texto": "From R$ 1,250 in Brazil",
+   "prazo": "10 business days",
+   "inclui": [
+    "1 page with up to 7 sections",
+    "Copy reviewed with the client",
+    "Mobile version",
+    "Contact button and form",
+    "Search setup and Google Search Console registration",
+    "Launch and domain setup",
+    "2 rounds of revisions"
+   ],
+   "pagamento": "50% to start and 50% on delivery, before launch",
+   "precos_iniciais": {
+    "br": "R$ 1,250",
+    "a": "US$ 700",
+    "uk": "£ 550",
+    "b": "€ 650",
+    "c": "€ 400",
+    "d": "US$ 350"
+   }
+  },
+  {
+   "id": "site-sob-medida",
+   "nome": "Custom website",
+   "resumo": "3 to 5 pages, with their own structure and design.",
+   "para_quem": "Businesses that need to explain who they are, what they do and how to hire them. It is Holeshot's company website format.",
+   "problema": "When a customer is comparing options, a single page or a social media profile leaves questions unanswered.",
+   "beneficio": "Each subject has its own page, and the customer reaches out better informed.",
+   "tamanho": "3 to 5 pages",
+   "quando_escolher": "When the business has more than one service or audience.",
+   "preco_minimo": {
+    "BRL": 2450
+   },
+   "preco_texto": "From R$ 2,450 in Brazil",
+   "prazo": "20 business days",
+   "inclui": [
+    "3 to 5 pages",
+    "Everything in the landing page",
+    "Google Business Profile",
+    "3 rounds of revisions"
+   ],
+   "pagamento": "50% to start and 50% on delivery, before launch",
+   "precos_iniciais": {
+    "br": "R$ 2,450",
+    "a": "US$ 1,800",
+    "uk": "£ 1,400",
+    "b": "€ 1,600",
+    "c": "€ 900",
+    "d": "US$ 800"
+   }
+  },
+  {
+   "id": "projeto-especial",
+   "nome": "Special project",
+   "resumo": "Simulators, animations and tools built for the project. The quote is set after the first conversation.",
+   "para_quem": "Brands, events and launches that call for an experience of their own.",
+   "problema": "Some projects call for features that a standard website structure does not offer.",
+   "beneficio": "The format of the website comes from the idea, with motion and interaction designed for it.",
+   "tamanho": "Defined in the conversation",
+   "quando_escolher": "When the experience is part of what is being sold.",
+   "preco_texto": "By proposal",
+   "prazo": "Set in the proposal",
+   "inclui": [
+    "Custom simulator, animation or tool",
+    "Scope written into the proposal"
+   ],
+   "pagamento": "40% to start, 30% when the concept is approved and 30% on delivery"
+  }
+ ],
+ "condicoes": "The timeline starts once copy and photos are delivered. Scope, timeline and final price are recorded in the proposal, before the project begins.",
+ "processo": [
+  {
+   "etapa": 1,
+   "nome": "Conversation",
+   "descricao": "The studio maps out what the business offers, who buys from it and what the website needs to solve. That defines the structure of the pages."
+  },
+  {
+   "etapa": 2,
+   "nome": "Draft",
+   "descricao": "The pages take shape, with a first visual direction. Development starts once the design is approved."
+  },
+  {
+   "etapa": 3,
+   "nome": "Fine-tuning",
+   "descricao": "Copy, images and animation are reviewed together, on desktop and on mobile."
+  },
+  {
+   "etapa": 4,
+   "nome": "Launch",
+   "descricao": "The website goes live on the business's own domain, with titles, descriptions and addresses organized for search."
+  }
+ ],
+ "projetos": [
+  {
+   "id": "campeonato-citrino",
+   "nome": "Campeonato Citrino High Level",
+   "categoria": "Event website",
+   "ano": "2026",
+   "situacao": "Delivered and live",
+   "contexto": "The 4th edition of an international online championship for lash lift, brow lamination and lash extensions, organized in Portugal and open to beginner and advanced competitors.",
+   "desafio": "There are six categories, two levels, deadlines and photo rules. Registration happens by message on Instagram, so people need to understand everything before writing.",
+   "solucao": "The first screen says what it is, who it is for, how much it costs and how to enter. From there, the page follows the order of people's questions: categories, dates, steps, price, rules and FAQ.",
+   "recursos": [
+    "Single page with a menu by section",
+    "Prices in euros and Brazilian reais, side by side",
+    "The same registration button throughout the page",
+    "Gallery of work and frequent questions"
+   ],
+   "pagina": "en/campeonato-citrino.html",
+   "site": "https://campeonato-citrino.pages.dev"
+  },
+  {
+   "id": "catherine-cunha",
+   "nome": "Catherine Cunha",
+   "categoria": "Beauty studio website",
+   "ano": "2026",
+   "situacao": "Finished, not yet published",
+   "contexto": "Website for a lash and brow studio in Vila Nova de Gaia, Portugal, with services and courses.",
+   "pagina": "en/index.html#trabalhos"
+  }
+ ],
+ "perguntas": [
+  {
+   "assunto": "Content",
+   "pergunta": "Do I need copy and photos ready?",
+   "resposta": "Not to start the conversation. The studio points out what is missing and reviews the copy with the client. Professional photography and copy written from scratch are not included."
+  },
+  {
+   "assunto": "Timeline",
+   "pergunta": "How long does a website take?",
+   "resposta": "A landing page takes 10 business days, and a custom website takes 20. The timeline starts once copy and photos are delivered. If another project is already in progress, the proposal states the start date."
+  },
+  {
+   "assunto": "Mobile",
+   "pergunta": "Will the website work well on a phone?",
+   "resposta": "Yes. Every page is also designed and tested for phone screens."
+  },
+  {
+   "assunto": "Google",
+   "pergunta": "Will my website show up on Google?",
+   "resposta": "The website is delivered with titles, copy and addresses organized for search. Its position in the results depends on other factors and cannot be guaranteed."
+  },
+  {
+   "assunto": "Services",
+   "pergunta": "Landing page or custom website: which one?",
+   "resposta": "A landing page serves a single goal, such as promoting an offer. A custom website has 3 to 5 pages and presents the whole business. The first conversation helps define the format."
+  },
+  {
+   "assunto": "Maintenance",
+   "pergunta": "Can I change the website after it goes live?",
+   "resposta": "Yes. Monthly maintenance includes hosting, backups, up to 1 hour of changes and a website check. The first month is included, and cancellation takes 30 days' notice."
+  },
+  {
+   "assunto": "Payment",
+   "pergunta": "How does payment work?",
+   "resposta": "Landing page and custom website: 50% to start and 50% on delivery, before launch. Special project: 40% to start, 30% when the concept is approved and 30% on delivery. In Brazil, payment is made by Pix."
+  }
+ ],
+ "pagamento_brasil": "Pix",
+ "fora_do_pacote": [
+  "Domain, paid for by the client and registered in the client's name",
+  "Professional photography",
+  "Copy written from scratch",
+  "Extra rounds of revisions, billed by the hour"
+ ],
+ "manutencao": {
+  "inclui": [
+   "Hosting",
+   "Backups",
+   "Up to 1 hour of changes per month",
+   "Monthly website check"
+  ],
+  "primeiro_mes": "Included in the packages",
+  "cancelamento": "30 days' notice",
+  "preco_texto": "From R$ 120 per month in Brazil",
+  "preco_minimo": {
+   "BRL": 120
+  },
+  "precos_iniciais": {
+   "br": "R$ 120",
+   "a": "US$ 49",
+   "uk": "£ 39",
+   "b": "€ 45",
+   "c": "€ 29",
+   "d": "US$ 25"
+  }
+ },
+ "formulario_chave": "c50ef8b3-77e0-4690-9dfa-bd3a44a68287",
+ "regioes": {
+  "br": "Brazil",
+  "a": "USA, Canada, Australia, New Zealand, Switzerland, Nordic countries, Ireland, UAE and Singapore",
+  "uk": "United Kingdom",
+  "b": "Germany, France, Netherlands, Belgium, Austria and Luxembourg",
+  "c": "Portugal, Spain, Italy, Greece, Poland, Czechia and neighboring countries",
+  "d": "Latin America and other countries"
+ }
+}
